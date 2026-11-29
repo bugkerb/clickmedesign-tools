@@ -2,12 +2,12 @@
 
 Fast, 100% client-side web, design, and technical SEO utilities deployed on Cloudflare Pages Free Tier.
 
-## Included Footprint (38 Indexable Pages)
+## Included Footprint (41 Indexable Pages)
 
 - **24 Interactive Browser-Native Tools** (`/tools/<slug>/`)
 - **4 Category Hub Pages** (`/category/seo-meta/`, `/category/design-css/`, `/category/images-media/`, `/category/developer-data/`)
-- **5 Programmatic SEO Guides & Cheat Sheets** (`/guides/<slug>/`)
-- **5 Core Hub & Trust Pages** (`/`, `/tools/`, `/guides/`, `/about/`, `/privacy/`)
+- **8 Programmatic SEO Guides & Cheat Sheets** (5 English + 3 Thai SEO Guides under `/guides/<slug>/`)
+- **5 Core Hub & Trust Pages** (`/`, `/tools/`, `/guides/`, `/about/`, `/privacy/`) + `/feed.xml` & IndexNow verification
 
 ### SEO & Meta Tools
 1. **OG Meta Tag & Social Card Preview** (`/tools/og-meta-generator/`)
@@ -51,7 +51,8 @@ Fast, 100% client-side web, design, and technical SEO utilities deployed on Clou
 
 ```bash
 npm install
-npm run build      # Generates 38 static pages + assets into dist/
+npm run build      # Generates 41 indexable static pages + feed.xml + IndexNow key into dist/
 npm test           # Runs build + 24 core unit tests + SEO validation + headless Chrome E2E
 npm run deploy     # Deploys dist/ to Cloudflare Pages (clickmedesign-tools)
+npm run seo:ping   # Submits all sitemap.xml URLs to IndexNow (Bing/Yandex/DuckDuckGo)
 ```
