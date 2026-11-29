@@ -35,7 +35,9 @@ test('dist contains all expected static files, assets, categories, guides, sitem
     'privacy/index.html',
     '404.html',
     'sitemap.xml',
+    'feed.xml',
     'robots.txt',
+    `${SITE.indexNowKey}.txt`,
     '_headers',
     'favicon.ico',
     'assets/favicon.svg',
@@ -142,6 +144,7 @@ test('sitemap.xml and robots.txt are valid and point strictly to tools.clickmede
   const sitemap = readDist('sitemap.xml');
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   assert.equal(locs.length, 5 + 4 + GUIDES.length + TOOLS.length);
+  assert.equal(GUIDES.length, 8);
   for (const loc of locs) {
     assert.ok(loc.startsWith(`${SITE.baseUrl}/`));
     const relPath = loc.slice(SITE.baseUrl.length);

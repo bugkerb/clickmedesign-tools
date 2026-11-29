@@ -111,7 +111,10 @@ async function run() {
       '/category/images-media/',
       '/category/developer-data/',
       '/guides/og-image-size-and-meta-tags-cheatsheet/',
-      '/guides/client-side-tools-vs-cleanpage-edge-api-scraping/'
+      '/guides/client-side-tools-vs-cleanpage-edge-api-scraping/',
+      '/guides/thai-seo-meta-og-checklist/',
+      '/guides/thai-webp-favicon-speed-guide/',
+      '/guides/thai-utm-qr-tracking-guide/'
     ]) {
       await page.goto(`${baseUrl}${staticPath}`, { waitUntil: 'networkidle' });
       const h1 = await page.locator('h1').textContent();

@@ -204,6 +204,42 @@ Sitemap: ${SITE.baseUrl}/sitemap.xml
 `;
 }
 
+function buildFeedXml() {
+  const items = [
+    ...TOOLS.map((t) => ({
+      title: t.name,
+      link: `${SITE.baseUrl}/tools/${t.slug}/`,
+      desc: t.seoDescription
+    })),
+    ...GUIDES.map((g) => ({
+      title: g.title,
+      link: `${SITE.baseUrl}/guides/${g.slug}/`,
+      desc: g.seoDescription
+    }))
+  ]
+    .map(
+      (item) => `  <item>
+    <title>${item.title.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</title>
+    <link>${item.link}</link>
+    <guid>${item.link}</guid>
+    <description>${item.desc.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</description>
+  </item>`
+    )
+    .join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>${SITE.name}</title>
+  <link>${SITE.baseUrl}/</link>
+  <description>${SITE.description}</description>
+  <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+${items}
+</channel>
+</rss>
+`;
+}
+
 function buildHeaders() {
   return `/*
   X-Content-Type-Options: nosniff
@@ -216,6 +252,10 @@ function buildHeaders() {
 
 /sitemap.xml
   Content-Type: application/xml; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/feed.xml
+  Content-Type: application/rss+xml; charset=utf-8
   Cache-Control: public, max-age=3600
 
 /robots.txt
@@ -266,9 +306,11 @@ function main() {
     writeOut(`tools/${tool.slug}/index.html`, renderToolPage(tool));
   }
 
-  // SEO & Cloudflare Pages config
+  // SEO, IndexNow & Cloudflare Pages config
   writeOut('sitemap.xml', buildSitemapXml());
+  writeOut('feed.xml', buildFeedXml());
   writeOut('robots.txt', buildRobots());
+  writeOut(`${SITE.indexNowKey}.txt`, `${SITE.indexNowKey}\n`);
   writeOut('_headers', buildHeaders());
 
   console.log(

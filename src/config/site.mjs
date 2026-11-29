@@ -8,6 +8,7 @@ export const SITE = {
   repoUrl: 'https://github.com/bugkerb/clickmedesign-tools',
   contactEmail: 'tools@clickmedesign.com',
   defaultOgImage: 'https://tools.clickmedesign.com/assets/og-default.png',
+  indexNowKey: 'a4f92c8e1d7b40a695e3c2f8b1d074e6',
   twitterHandle: '@clickmedesign',
   language: 'en',
   buildDate: new Date().toISOString().slice(0, 10),

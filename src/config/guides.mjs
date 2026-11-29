@@ -202,6 +202,128 @@ export const GUIDES = [
         a: 'Yes — drop any exported JSON array into our JSON ↔ CSV converter for instant UTF-8 BOM Excel CSV files.'
       }
     ]
+  },
+  {
+    slug: 'thai-seo-meta-og-checklist',
+    title: 'คู่มือตั้งค่า OpenGraph Meta Tags และ Google SERP สำหรับเว็บไทย (2026)',
+    shortTitle: 'คู่มือ OG Meta & SEO ไทย',
+    category: 'SEO & Meta',
+    seoTitle: 'คู่มือตั้งค่า OpenGraph, Title, Meta Description ให้ติด Google & แชร์ Facebook สวย | ClickMeDesign Tools',
+    seoDescription:
+      'สรุปขนาดรูป OG 1200x630, ความยาว Title/Description ที่ไม่โดนตัดบน Google และวิธีเช็ก Structured Data Schema.org ฟรี 100% บนเบราว์เซอร์',
+    summary:
+      'เช็กลิสต์ทำ Technical SEO สำหรับเว็บไทย: ตั้งค่า Title, Meta Description, รูปแชร์ LINE/Facebook และ JSON-LD ให้ครบใน 3 นาที',
+    relatedToolSlugs: ['og-meta-generator', 'robots-schema-generator', 'word-keyword-counter', 'url-slug-parser'],
+    promoTarget: 'cleanpage',
+    sections: [
+      {
+        heading: 'ขนาดมาตรฐานที่ทำให้ลิงก์แชร์บน Facebook / LINE / X ไม่โดนตัด',
+        points: [
+          'รูปปก OpenGraph (og:image): ใช้ 1200 × 630 px (สัดส่วน 1.91:1) เว้นขอบปลอดภัย 8% รอบภาพเพื่อไม่ให้ข้อความขาดเวลาแชร์ใน LINE หรือ Facebook',
+          'ความยาว <title>: ไม่เกิน 55–60 ตัวอักษรภาษาอังกฤษ หรือประมาณ 40–50 ตัวอักษรภาษาไทยที่มีสระบน/ล่าง',
+          'Meta Description: 120–155 ตัวอักษร ใส่คีย์เวิร์ดหลักช่วงต้นประโยคและ Call-to-Action ชัดเจน'
+        ]
+      },
+      {
+        heading: 'เช็กลิสต์ Technical SEO ก่อน Submit Google Search Console',
+        points: [
+          'ตรวจสอบ <link rel="canonical"> ทุกหน้าให้ชี้ HTTPS ของหน้าตัวเองเสมอ',
+          'เพิ่ม Schema.org JSON-LD แบบ WebApplication / Article / FAQPage เพื่อเพิ่มโอกาสติด Rich Results',
+          'ตรวจสอบ robots.txt ให้เปิด Allow: / สำหรับ Googlebot และระบุ Sitemap XML ด้านล่างสุด'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: 'ทำไมแชร์ลิงก์ลง LINE หรือ Facebook แล้วรูป OG เก่ายังค้างอยู่?',
+        a: 'โซเชียลแพลตฟอร์มจะ Cache ข้อมูล OG ไว้ชั่วคราว แนะนำให้ทดสอบความถูกต้องด้วยเครื่องมือ OG Meta Preview ก่อน แล้วจึงกด Scrape Again ใน Facebook Sharing Debugger'
+      },
+      {
+        q: 'เครื่องมือบน tools.clickmedesign.com รองรับภาษาไทยหรือไม่?',
+        a: 'รองรับภาษาไทย UTF-8 เต็มรูปแบบทั้งการสร้าง QR Code, Base64url, JSON-to-CSV (พร้อม BOM สำหรับ Excel ไทย) และการนับคำ SEO'
+      }
+    ]
+  },
+  {
+    slug: 'thai-webp-favicon-speed-guide',
+    title: 'วิธีย่อรูป WebP และทำ Favicon .ICO ให้เว็บโหลดเร็ว 100/100 Core Web Vitals',
+    shortTitle: 'คู่มือย่อรูป WebP & Favicon ไทย',
+    category: 'Images & Media',
+    seoTitle: 'วิธีแปลงรูปเป็น WebP และสร้าง Favicon.ico หลายขนาด ลดขนาดไฟล์เว็บ 70% | ClickMeDesign Tools',
+    seoDescription:
+      'เทคนิคลดขนาดรูป PNG/JPEG เป็น WebP บนเบราว์เซอร์โดยไม่อัปโหลดไฟล์ พร้อมสร้าง Favicon.ico หลายขนาด (16/32/48px) และ SVG Data-URI สำหรับเว็บเร็วระดับ Edge',
+    summary:
+      'ลดน้ำหนักหน้าเว็บและทำคะแนน LCP สีเขียวบน PageSpeed Insights ด้วยการแปลงรูป WebP, บีบอัด SVG และสร้าง Multi-size Favicon.ico',
+    relatedToolSlugs: ['image-compressor', 'favicon-generator', 'svg-optimizer', 'aspect-ratio-calculator'],
+    promoTarget: 'cleanpage',
+    sections: [
+      {
+        heading: 'ทำไมต้องเปลี่ยนรูปจาก PNG/JPEG เป็น WebP',
+        points: [
+          'ไฟล์ WebP ที่ Quality 80–85% มีขนาดเล็กกว่า JPEG 25–35% และเล็กกว่า PNG ได้ถึง 70% โดยความคมชัดแทบไม่ต่างกัน',
+          'การประมวลผลผ่านเครื่องมือ Client-Side บนเบราว์เซอร์ช่วยล้างข้อมูล EXIF/GPS ส่วนเกินและปลอดภัยต่อรูปงานลูกค้า 100%',
+          'หากต้องส่งไฟล์หลายรูปให้ทีมหรืออัปโหลดเข้า WordPress สามารถกด Export รวมเป็น .zip ได้ในคลิกเดียว'
+        ]
+      },
+      {
+        heading: 'ขนาด Favicon ที่ Google Search และ iOS/Android ต้องการ',
+        points: [
+          'favicon.ico แบบ Multi-resolution (16×16, 32×32, 48×48 px) เพื่อแสดงโลโก้บนแถบเบราว์เซอร์และผลค้นหา Google',
+          'apple-touch-icon.png (180×180 px) สำหรับการปักหมุดบนหน้าจอ iPhone/iPad และขนาด 192/512 px สำหรับ Android/PWA'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: 'การย่อรูปบนเบราว์เซอร์ปลอดภัยแค่ไหน?',
+        a: 'ปลอดภัย 100% เพราะไฟล์รูปถูกประมวลผลด้วย HTML5 Canvas ในหน่วยความจำเครื่องของคุณเอง ไม่มีการส่งออกไปยังเซิร์ฟเวอร์ภายนอก'
+      },
+      {
+        q: 'ควรตั้ง Max Width เท่าไรสำหรับรูปบทความและแบนเนอร์?',
+        a: 'รูปบทความทั่วไปแนะนำกว้างไม่เกิน 1200 px และภาพแบนเนอร์ Hero ไม่เกิน 1600 px เพื่อลดเวลาดาวน์โหลดบนมือถือ 4G/5G'
+      }
+    ]
+  },
+  {
+    slug: 'thai-utm-qr-tracking-guide',
+    title: 'วิธีสร้างลิงก์ UTM วัดยอดขายคู่ QR Code สำหรับยิงแอดและสื่อสิ่งพิมพ์ (GA4)',
+    shortTitle: 'คู่มือทำ UTM & QR Code ไทย',
+    category: 'SEO & Meta',
+    seoTitle: 'วิธีตั้งค่า UTM Parameter และสร้าง QR Code แบบไม่หมดอายุสำหรับ GA4 | ClickMeDesign Tools',
+    seoDescription:
+      'แนวทางตั้งชื่อ utm_source, utm_medium, utm_campaign ให้ตรงมาตรฐาน Google Analytics 4 พร้อมสร้าง QR Code SVG/PNG แบบตรงไม่ผ่านลิงก์ย่อที่อาจหมดอายุ',
+    summary:
+      'วัดผลทราฟฟิกจาก Facebook Ads, LINE OA, YouTube และใบปลิวหน้าร้านได้แม่นยำใน GA4 ด้วย QR Code ที่ไม่มีวันหมดอายุ',
+    relatedToolSlugs: ['qr-utm-builder', 'url-slug-parser', 'og-meta-generator', 'json-csv-converter'],
+    promoTarget: 'apify',
+    sections: [
+      {
+        heading: 'โครงสร้าง UTM มาตรฐานสำหรับ GA4',
+        points: [
+          'utm_source: แหล่งที่มา เช่น facebook, line_oa, youtube, qr_flyer (ใช้ตัวพิมพ์เล็กทั้งหมดเสมอ)',
+          'utm_medium: ช่องทางสื่อ เช่น cpc, social, email, offline',
+          'utm_campaign: ชื่อแคมเปญ เช่น payday_nov2026, flash_sale',
+          'utm_content: แยกเวอร์ชันปุ่ม/ภาพโฆษณา เช่น carousel_v1, rich_menu'
+        ]
+      },
+      {
+        heading: 'ข้อดีของการสร้าง QR Code แบบ Direct Encode ไม่ผ่านเว็บย่อลิงก์',
+        points: [
+          'ไม่มีวันหมดอายุหรือโดนระงับลิงก์กลางคันเมื่อหมดแพ็กเกจฟรีของเว็บย่อลิงก์',
+          'ดาวน์โหลดเป็นไฟล์ Vector SVG คมชัดไม่มีแตกสำหรับโรงพิมพ์ หรือ PNG ความละเอียดสูงพร้อมใช้ทันที'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: 'ควรเลือก Error Correction ระดับไหนสำหรับ QR Code งานพิมพ์?',
+        a: 'สำหรับสื่อสิ่งพิมพ์ สติกเกอร์ หรือป้ายตั้งโต๊ะ แนะนำระดับ Q (25%) หรือ H (30%) เพื่อให้สแกนติดง่ายแม้มีรอยขีดข่วน'
+      },
+      {
+        q: 'ทำไม GA4 ถึงแยกยอด traffic ถ้าพิมพ์ตัวพิมพ์ใหญ่และเล็กผสมกัน?',
+        a: 'GA4 แยก Case-sensitive ดังนั้น Facebook กับ facebook จะถูกนับแยกคนละบรรทัด เครื่องมือของเราช่วยแปลงเป็นตัวพิมพ์เล็กให้อัตโนมัติ'
+      }
+    ]
   }
 ];
 

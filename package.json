@@ -10,6 +10,7 @@
     "test:seo": "node --test tests/build-seo.test.mjs",
     "test:e2e": "node tests/browser-e2e.mjs",
     "test": "npm run build && npm run test:core && npm run test:seo && npm run test:e2e",
+    "seo:ping": "node scripts/ping-indexnow.mjs",
     "deploy": "npm run build && wrangler pages deploy dist --project-name clickmedesign-tools --branch main"
   },
   "keywords": [

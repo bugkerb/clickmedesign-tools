@@ -69,6 +69,7 @@ export function renderLayout({
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="${escapeHtml(SITE.name)} Feed" href="/feed.xml" />
 
   <script>
     (function(){
