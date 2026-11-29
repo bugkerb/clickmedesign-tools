@@ -4,7 +4,7 @@ import {
   MONETIZATION
 } from '../config/monetization.mjs';
 import { SITE } from '../config/site.mjs';
-import { getRelatedTools } from '../config/tools.mjs';
+import { getCategoryMeta, getRelatedTools } from '../config/tools.mjs';
 import { escapeHtml, renderLayout } from './layout.mjs';
 
 function renderAdSlot(tool) {
@@ -43,6 +43,7 @@ function renderAdSlot(tool) {
 export function renderToolPage(tool) {
   const canonicalPath = `/tools/${tool.slug}/`;
   const canonicalUrl = `${SITE.baseUrl}${canonicalPath}`;
+  const catMeta = getCategoryMeta(tool.category);
   const promo = getContextualPortfolioPromo(tool.promoTarget, tool.slug);
   const affiliates = getAffiliatesForCategory(tool.category);
   const related = getRelatedTools(tool);
@@ -86,7 +87,7 @@ export function renderToolPage(tool) {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.baseUrl}/` },
-        { '@type': 'ListItem', position: 2, name: 'All Tools', item: `${SITE.baseUrl}/tools/` },
+        { '@type': 'ListItem', position: 2, name: tool.category, item: `${SITE.baseUrl}/category/${catMeta.slug}/` },
         { '@type': 'ListItem', position: 3, name: tool.shortName, item: canonicalUrl }
       ]
     }
@@ -100,7 +101,7 @@ export function renderToolPage(tool) {
           <span aria-hidden="true">/</span>
           <a href="/tools/">Tools</a>
           <span aria-hidden="true">/</span>
-          <span>${escapeHtml(tool.category)}</span>
+          <a href="/category/${escapeHtml(catMeta.slug)}/">${escapeHtml(tool.category)}</a>
           <span aria-hidden="true">/</span>
           <span style="color:var(--text);font-weight:600;">${escapeHtml(tool.shortName)}</span>
         </nav>

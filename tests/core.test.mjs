@@ -15,6 +15,18 @@ import { generateQrMatrix, qrMatrixToSvg } from '../src/core/qr.mjs';
 import { buildRobotsTxt, buildSchemaJsonLd } from '../src/core/robots-schema.mjs';
 import { decodeJwt, utf8ToBase64, base64ToUtf8 } from '../src/core/jwt.mjs';
 import { runRegexTest } from '../src/core/regex.mjs';
+import { parseCronExpression, getNextCronRuns } from '../src/core/cron.mjs';
+import { parseAndCleanUrl, slugifyText } from '../src/core/url-slug.mjs';
+import { buildSecurityHeadersBundle } from '../src/core/csp.mjs';
+import { generateUuidV4, generateUuidV7, generateApiToken, generatePassword } from '../src/core/uuid-pass.mjs';
+import { convertPxUnits, buildFluidClamp } from '../src/core/units.mjs';
+import { formatSql, minifySql } from '../src/core/sql.mjs';
+import { jsonArrayToCsv, csvToJsonArray, jsonToYaml } from '../src/core/json-csv-yaml.mjs';
+import { computeLineDiff } from '../src/core/diff.mjs';
+import { analyzeTextStats } from '../src/core/text-stats.mjs';
+import { encodeHtmlEntities, decodeHtmlEntities } from '../src/core/entities.mjs';
+import { convertTimestamp } from '../src/core/timestamp.mjs';
+import { analyzeAspectRatio, solveWidthForHeight, solveHeightForWidth } from '../src/core/aspect-ratio.mjs';
 
 test('og-meta: generates valid OpenGraph & Twitter tags and evaluates lengths', () => {
   const tags = buildOgMetaTags({
@@ -293,4 +305,112 @@ test('regex: matches groups, handles zero-length safely, and runs replace', () =
   const zw = runRegexTest({ pattern: 'a*', flags: 'g', text: 'bbb' });
   assert.equal(zw.ok, true);
   assert.equal(zw.matches.length, 4);
+});
+
+test('cron: parses 5-field cron and computes next 5 UTC execution timestamps', () => {
+  const parsed = parseCronExpression('*/15 9-18 * * 1-5');
+  assert.equal(parsed.ok, true);
+  const runs = getNextCronRuns('0 0 * * *', 3, new Date('2026-11-29T10:00:00Z'));
+  assert.equal(runs.ok, true);
+  assert.deepEqual(runs.runs, [
+    '2026-11-30T00:00:00.000Z',
+    '2026-12-01T00:00:00.000Z',
+    '2026-12-02T00:00:00.000Z'
+  ]);
+});
+
+test('url-slug: strips tracking query params and slugifies titles', () => {
+  const cleaned = parseAndCleanUrl('https://tools.clickmedesign.com/?utm_source=x&fbclid=abc&keep=1', {
+    stripTracking: true
+  });
+  assert.equal(cleaned.ok, true);
+  assert.equal(cleaned.cleanedUrl, 'https://tools.clickmedesign.com/?keep=1');
+  assert.equal(slugifyText('The Best SEO Tools for 2026!', { removeStopWords: true }), 'best-seo-tools-2026');
+});
+
+test('csp: generates Cloudflare _headers, Nginx, and Vercel security configs', () => {
+  const bundle = buildSecurityHeadersBundle({ xFrameOptions: 'DENY', hsts: true });
+  assert.match(bundle.cloudflare, /Content-Security-Policy:/);
+  assert.match(bundle.nginx, /add_header Strict-Transport-Security/);
+  const vercelObj = JSON.parse(bundle.vercel);
+  assert.ok(vercelObj.headers[0].headers.length >= 5);
+});
+
+test('uuid-pass: generates RFC UUID v4/v7, API tokens, and high-entropy passwords', () => {
+  const u4 = generateUuidV4();
+  const u7 = generateUuidV7(1795950000000);
+  assert.match(u4, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+  assert.match(u7, /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+  assert.match(generateApiToken('cmd_', 16), /^cmd_[A-Za-z0-9]{16}$/);
+  const pw = generatePassword({ length: 24 });
+  assert.equal(pw.password.length, 24);
+  assert.ok(pw.entropyBits >= 100);
+});
+
+test('units: converts PX/REM/PT/Tailwind and calculates CSS clamp()', () => {
+  const u = convertPxUnits(24, 16);
+  assert.equal(u.rem, 1.5);
+  assert.equal(u.pt, 18);
+  assert.equal(u.tailwindExact, true);
+  const cl = buildFluidClamp({ minPx: 16, maxPx: 32, minViewport: 400, maxViewport: 1200 });
+  assert.match(cl.css, /^font-size: clamp\(1rem, .+, 2rem\);$/);
+});
+
+test('sql: formats SQL clauses without altering string literals and minifies cleanly', () => {
+  const formatted = formatSql("select id, 'from where' as txt from users where active = 1");
+  assert.match(formatted, /^SELECT id,/);
+  assert.match(formatted, /'from where'/);
+  assert.match(formatted, /\nFROM users\nWHERE active = 1/);
+  assert.equal(minifySql('SELECT  a\n-- comment\nFROM t'), 'SELECT a FROM t');
+});
+
+test('json-csv-yaml: converts JSON <-> CSV and JSON -> YAML accurately', () => {
+  const input = [{ name: 'Nina', score: 100 }, { name: 'Leo', score: 95, extra: 'hi, there' }];
+  const csv = jsonArrayToCsv(input);
+  assert.equal(csv.ok, true);
+  assert.match(csv.csv, /"hi, there"/);
+  const back = csvToJsonArray(csv.csv);
+  assert.equal(back.rows[0].score, 100);
+  const yaml = jsonToYaml({ service: 'tools', tags: ['seo', 'css'] });
+  assert.match(yaml, /service: tools/);
+  assert.match(yaml, /- seo/);
+});
+
+test('diff: computes LCS line additions/removals and unified patch', () => {
+  const d = computeLineDiff('a\nb\nc', 'a\nx\nc\nd');
+  assert.equal(d.added, 2);
+  assert.equal(d.removed, 1);
+  assert.equal(d.unchanged, 2);
+  assert.match(d.patch, /\+d/);
+});
+
+test('text-stats: counts words, reading time, and top keyword density', () => {
+  const st = analyzeTextStats('SEO tools run fast. SEO tools help developers.');
+  assert.equal(st.words, 8);
+  assert.equal(st.sentences, 2);
+  assert.equal(st.topKeywords[0].term, 'seo');
+  assert.equal(st.topKeywords[0].count, 2);
+});
+
+test('entities: encodes and decodes HTML named and numeric entities', () => {
+  const enc = encodeHtmlEntities('<a href="x">A & B 🚀</a>', { encodeAllNonAscii: true });
+  assert.match(enc, /&lt;a href=&quot;x&quot;&gt;A &amp; B &#x1F680;&lt;\/a&gt;/);
+  assert.equal(decodeHtmlEntities(enc), '<a href="x">A & B 🚀</a>');
+});
+
+test('timestamp: detects seconds vs ms and outputs UTC/Bangkok timezones', () => {
+  const sec = convertTimestamp('1700000000', 1700000060000);
+  assert.equal(sec.ok, true);
+  assert.equal(sec.detectedUnit, 'seconds');
+  assert.equal(sec.iso, '2023-11-14T22:13:20.000Z');
+  assert.equal(sec.relative, '1m ago');
+  assert.ok(sec.zones.some((z) => z.zone === 'Asia/Bangkok'));
+});
+
+test('aspect-ratio: computes GCD ratio and solves proportional resize', () => {
+  const info = analyzeAspectRatio(1920, 1080);
+  assert.equal(info.ratioText, '16:9');
+  assert.equal(info.css, 'aspect-ratio: 16 / 9;');
+  assert.equal(solveHeightForWidth(1200, 630, 600), 315);
+  assert.equal(solveWidthForHeight(1920, 1080, 720), 1280);
 });

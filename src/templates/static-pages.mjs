@@ -1,5 +1,5 @@
 import { SITE } from '../config/site.mjs';
-import { TOOLS } from '../config/tools.mjs';
+import { TOOL_CATEGORIES, TOOLS } from '../config/tools.mjs';
 import { renderToolCards } from './home.mjs';
 import { escapeHtml, renderLayout } from './layout.mjs';
 
@@ -24,6 +24,12 @@ export function renderToolsDirectoryPage() {
         </nav>
         <h1>All ${TOOLS.length} Free Client-Side Tools</h1>
         <p class="tool-subtitle">Every utility executes directly inside your browser with zero file uploads or tracking.</p>
+        <div class="chip-bar" style="margin-top:14px;">
+          ${TOOL_CATEGORIES.filter((c) => c.id !== 'all')
+            .map((c) => `<a class="btn btn-secondary btn-sm" href="/category/${escapeHtml(c.slug)}/">${escapeHtml(c.label)}</a>`)
+            .join('')}
+          <a class="btn btn-secondary btn-sm" href="/guides/">SEO &amp; Dev Guides</a>
+        </div>
       </div>
     </div>
     <section class="wrap">

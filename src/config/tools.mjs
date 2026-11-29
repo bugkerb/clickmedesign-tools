@@ -1,10 +1,48 @@
 export const TOOL_CATEGORIES = [
-  { id: 'all', label: 'All Tools' },
-  { id: 'SEO & Meta', label: 'SEO & Meta' },
-  { id: 'Design & CSS', label: 'Design & CSS' },
-  { id: 'Images & Media', label: 'Images & Media' },
-  { id: 'Developer & Data', label: 'Developer & Data' }
+  {
+    id: 'all',
+    slug: 'all',
+    label: 'All Tools',
+    seoTitle: 'All Free Tools',
+    seoDescription: 'Complete suite of browser-native web, design, and SEO utilities.'
+  },
+  {
+    id: 'SEO & Meta',
+    slug: 'seo-meta',
+    label: 'SEO & Meta',
+    seoTitle: 'Free Technical SEO & Meta Tag Tools | ClickMeDesign Tools',
+    seoDescription:
+      'Free browser-based SEO utilities: OpenGraph preview, Robots.txt & Schema JSON-LD generator, QR/UTM builder, URL slugify, and keyword density analyzer.'
+  },
+  {
+    id: 'Design & CSS',
+    slug: 'design-css',
+    label: 'Design & CSS',
+    seoTitle: 'Free UI Design, WCAG Color & CSS Generators | ClickMeDesign Tools',
+    seoDescription:
+      'Accessible WCAG contrast checker, CSS gradient/shadow/glassmorphism studio, PX/REM/Tailwind fluid clamp calculator, and responsive aspect ratio tools.'
+  },
+  {
+    id: 'Images & Media',
+    slug: 'images-media',
+    label: 'Images & Media',
+    seoTitle: 'Free Image Compression, Favicon & SVG Tools | ClickMeDesign Tools',
+    seoDescription:
+      'Compress PNG/JPEG to WebP locally with ZIP download, generate real binary multi-size .ico favicons, and optimize SVG markup into CSS Data-URIs or JSX.'
+  },
+  {
+    id: 'Developer & Data',
+    slug: 'developer-data',
+    label: 'Developer & Data',
+    seoTitle: 'Free Developer, JSON, SQL, Cron & Security Tools | ClickMeDesign Tools',
+    seoDescription:
+      'JSON to TypeScript/Zod, HTML-to-Markdown & GFM tables, SQL formatter, Cron explainer, UUID v7/password generator, CSP headers, JWT decoder & diff checker.'
+  }
 ];
+
+export function getCategoryMeta(categoryName) {
+  return TOOL_CATEGORIES.find((c) => c.id === categoryName) || TOOL_CATEGORIES[0];
+}
 
 export const TOOLS = [
   {
@@ -23,7 +61,7 @@ export const TOOLS = [
     relatedSlugs: ['robots-schema-generator', 'qr-utm-builder', 'favicon-generator', 'html-to-markdown'],
     features: [
       'Live multi-platform previews for Google Search, X/Twitter, Facebook/LinkedIn, and Discord embeds',
-      'Real-time character and pixel-width guardrails for titles (<=60 chars) and descriptions (<=155 chars)',
+      'Real-time character guardrails for titles (<=60 chars) and descriptions (<=155 chars)',
       'Instant copy-ready HTML including canonical URL, OpenGraph, and Twitter Card tags'
     ],
     howTo: [
@@ -63,7 +101,7 @@ export const TOOLS = [
       'Create crisp favicons from SVG, PNG, or custom text monograms in your browser. Export multi-resolution favicon.ico, Apple Touch 180px, PWA 512px PNGs, and HTML tags.',
     keywords: 'favicon generator, ico converter, apple touch icon generator, pwa icon generator, svg to ico',
     promoTarget: 'cleanpage',
-    relatedSlugs: ['image-compressor', 'svg-optimizer', 'og-meta-generator', 'wcag-color-contrast'],
+    relatedSlugs: ['image-compressor', 'svg-optimizer', 'og-meta-generator', 'aspect-ratio-calculator'],
     features: [
       'Generates a real binary multi-resolution favicon.ico (16x16, 32x32, 48x48) directly in JavaScript',
       'Supports image upload (SVG/PNG/JPG) plus a built-in gradient monogram & emoji studio',
@@ -106,7 +144,7 @@ export const TOOLS = [
       'Test foreground and background WCAG 2.1 AA/AAA contrast ratios, one-click auto-fix inaccessible shades, preview colorblindness, and export 50-950 CSS/Tailwind scales.',
     keywords: 'wcag contrast checker, color contrast analyzer, accessible palette generator, tailwind shade generator, colorblind simulator',
     promoTarget: 'cleanpage',
-    relatedSlugs: ['css-generator', 'svg-optimizer', 'favicon-generator', 'og-meta-generator'],
+    relatedSlugs: ['css-generator', 'px-rem-tailwind-converter', 'svg-optimizer', 'favicon-generator'],
     features: [
       'Exact WCAG 2.1 relative luminance calculation with AA/AAA pass badges for normal and large text',
       'One-click Auto-Fix to AA (4.5:1) or AAA (7.0:1) by tuning lightness while preserving brand hue',
@@ -149,7 +187,7 @@ export const TOOLS = [
       'Build linear/radial/conic CSS gradients, multi-layer box shadows, and frosted backdrop-filter glassmorphism effects visually with clean production CSS output.',
     keywords: 'css gradient generator, css box shadow generator, glassmorphism generator, backdrop filter css, layered shadow builder',
     promoTarget: 'cleanpage',
-    relatedSlugs: ['wcag-color-contrast', 'svg-optimizer', 'favicon-generator', 'image-compressor'],
+    relatedSlugs: ['wcag-color-contrast', 'px-rem-tailwind-converter', 'svg-optimizer', 'aspect-ratio-calculator'],
     features: [
       'Linear, radial, and conic gradient builder with dynamic color stops, angle slider, and curated presets',
       'Multi-layer Box-Shadow stacker with per-layer offset, blur, spread, opacity, and inset toggles',
@@ -235,7 +273,7 @@ export const TOOLS = [
       'Compress and convert PNG, JPEG, and WebP images 100% locally using HTML5 Canvas. Batch resize, inspect visual quality and byte savings, and export as a single ZIP.',
     keywords: 'image compressor, webp converter, compress png online, client side image compression, batch image optimizer',
     promoTarget: 'cleanpage',
-    relatedSlugs: ['favicon-generator', 'svg-optimizer', 'og-meta-generator', 'css-generator'],
+    relatedSlugs: ['favicon-generator', 'svg-optimizer', 'aspect-ratio-calculator', 'og-meta-generator'],
     features: [
       '100% private in-browser Canvas encoding — sensitive screenshots and client photos never leave your device',
       'Supports batch drag-and-drop conversion to WebP, JPEG, or PNG with max-width resizing',
@@ -278,7 +316,7 @@ export const TOOLS = [
       'Beautify, minify, sort keys, and pinpoint JSON syntax errors by line and column. Instantly generate clean TypeScript interfaces and Zod validation schemas.',
     keywords: 'json formatter, json validator, json to typescript, json to zod, typescript interface generator',
     promoTarget: 'apify',
-    relatedSlugs: ['jwt-decoder', 'regex-tester', 'robots-schema-generator', 'html-to-markdown'],
+    relatedSlugs: ['json-csv-converter', 'jwt-decoder', 'text-diff-checker', 'sql-formatter'],
     features: [
       'Pretty-print (2/4 spaces or tab), minify, alphabetical key sorting, and byte/depth statistics',
       'Exact line and column error pinpointing when parsing malformed JSON payloads',
@@ -321,7 +359,7 @@ export const TOOLS = [
       'Convert raw HTML snippets into clean Markdown, or build aligned GitHub-Flavored Markdown tables from CSV, TSV, or spreadsheet pastes directly in your browser.',
     keywords: 'html to markdown, markdown table generator, csv to markdown table, llm markdown converter, gfm table builder',
     promoTarget: 'cleanpage',
-    relatedSlugs: ['json-typescript', 'robots-schema-generator', 'og-meta-generator', 'regex-tester'],
+    relatedSlugs: ['json-typescript', 'html-entity-encoder', 'word-keyword-counter', 'robots-schema-generator'],
     features: [
       'DOMParser-powered HTML-to-Markdown converter that strips scripts, styles, nav chrome & noisy attributes',
       'Preserves headings, nested lists, fenced code blocks with language hints, blockquotes, links & tables',
@@ -364,7 +402,7 @@ export const TOOLS = [
       'Create Google Analytics UTM campaign URLs with presets and generate high-resolution scannable SVG and PNG QR codes 100% locally without external tracking redirects.',
     keywords: 'utm builder, qr code generator, campaign url builder, svg qr code, offline qr generator',
     promoTarget: 'apify',
-    relatedSlugs: ['og-meta-generator', 'robots-schema-generator', 'image-compressor', 'json-typescript'],
+    relatedSlugs: ['url-slug-parser', 'og-meta-generator', 'robots-schema-generator', 'aspect-ratio-calculator'],
     features: [
       'Complete GA4 UTM parameter builder (source, medium, campaign, term, content) with 1-click channel presets',
       'Pure-JavaScript ISO/IEC 18004 QR encoder with L/M/Q/H error correction — zero tracking shortlink middlemen',
@@ -407,7 +445,7 @@ export const TOOLS = [
       'Build clean robots.txt files with AI crawler presets (GPTBot, ClaudeBot, Google-Extended) and generate Schema.org JSON-LD for FAQPage, WebApplication, Article, and Product.',
     keywords: 'robots.txt generator, schema markup generator, json-ld generator, gptbot robots.txt, faq schema generator',
     promoTarget: 'cleanpage',
-    relatedSlugs: ['og-meta-generator', 'html-to-markdown', 'json-typescript', 'qr-utm-builder'],
+    relatedSlugs: ['og-meta-generator', 'csp-header-generator', 'url-slug-parser', 'word-keyword-counter'],
     features: [
       'Robots.txt builder with presets for Next.js, WordPress, Static Sites, and AI crawler policies (GPTBot, ClaudeBot, PerplexityBot)',
       'Interactive Schema.org JSON-LD builder for WebApplication, FAQPage, Article, Product, and Organization',
@@ -450,7 +488,7 @@ export const TOOLS = [
       'Safely decode JSON Web Tokens (JWT) offline in your browser. Inspect header algorithms, claims, exp/iat timestamps, and convert UTF-8 text to Base64 or Base64url.',
     keywords: 'jwt decoder, jwt inspector offline, base64url encoder, decode jwt token, jwt expiration checker',
     promoTarget: 'apify',
-    relatedSlugs: ['json-typescript', 'regex-tester', 'html-to-markdown', 'robots-schema-generator'],
+    relatedSlugs: ['uuid-password-generator', 'csp-header-generator', 'json-typescript', 'timestamp-converter'],
     features: [
       '100% air-gapped client-side JWT inspection — never paste bearer tokens into server-logged tools',
       'Automatic human-readable timestamp decoding for exp, iat, and nbf with live expired/active badge',
@@ -493,11 +531,11 @@ export const TOOLS = [
       'Test and debug JavaScript regular expressions online with live match highlighting, capture group breakdown, replace preview, and ready-to-use email/URL/date patterns.',
     keywords: 'regex tester, javascript regex debugger, regular expression tester, regex pattern library, regex replace preview',
     promoTarget: 'apify',
-    relatedSlugs: ['json-typescript', 'jwt-decoder', 'html-to-markdown', 'robots-schema-generator'],
+    relatedSlugs: ['json-typescript', 'text-diff-checker', 'url-slug-parser', 'jwt-decoder'],
     features: [
       'Real-time inline match highlighting with alternating capture-group visibility and match index spans',
       'Live Substitution/Replace preview supporting $1, $2 capture backreferences',
-      'One-click curated pattern presets (Email, URL, IPv4, Hex Color, Slug, SemVer, ISO Date, Thai Phone)'
+      'One-click curated pattern presets (Email, URL, Hex Color, Slug, SemVer, Thai Phone)'
     ],
     howTo: [
       'Enter your regex pattern and toggle flags (g, i, m, s, u) or pick a preset from the pattern library.',
@@ -522,6 +560,523 @@ export const TOOLS = [
         a: 'Click Copy JS Literal to copy the exact /pattern/flags literal or new RegExp(...) string.'
       }
     ]
+  },
+  // --- LOT 2 HIGH-INTENT SEO TOOLS (13 - 24) ---
+  {
+    slug: 'cron-generator',
+    name: 'Cron Expression Generator & Next Runs Explainer',
+    shortName: 'Cron Schedule Builder',
+    category: 'Developer & Data',
+    applicationCategory: 'DeveloperApplication',
+    badge: 'Next 5 UTC Runs',
+    tagline: 'Build 5-field cron expressions visually, translate them to plain English, and verify the next 5 UTC execution timestamps.',
+    seoTitle: 'Cron Expression Generator & Human Explainer | ClickMeDesign Tools',
+    seoDescription:
+      'Build and validate 5-field Linux/Cloudflare cron expressions online. Translate schedules into plain English and preview the next 5 UTC execution timestamps instantly.',
+    keywords: 'cron generator, crontab guru alternative, cron expression explainer, cloudflare cron schedule, cron next runs',
+    promoTarget: 'apify',
+    relatedSlugs: ['timestamp-converter', 'json-typescript', 'regex-tester', 'robots-schema-generator'],
+    features: [
+      'Interactive 5-field editor (minute, hour, day-of-month, month, weekday) with instant validation',
+      'Plain-English schedule translation and next 5 exact UTC ISO-8601 run timestamps',
+      'One-click presets for every 5 min, hourly, daily midnight, weekday business hours, and monthly'
+    ],
+    howTo: [
+      'Pick a quick preset or edit the 5-field cron string directly.',
+      'Check the plain-English summary and next 5 UTC run timestamps to verify timing.',
+      'Copy the validated cron string into GitHub Actions, Cloudflare Workers, or Linux crontab.'
+    ],
+    faqs: [
+      {
+        q: 'What timezone do Cloudflare Workers, GitHub Actions, and Linux cron use?',
+        a: 'Cloudflare Workers and GitHub Actions run cron triggers strictly in UTC; local servers depend on system timezone unless TZ=UTC is set.'
+      },
+      {
+        q: 'How do step values like */15 work in cron?',
+        a: '*/15 in the minute field triggers at minutes 0, 15, 30, and 45 of every matching hour.'
+      },
+      {
+        q: 'What is the difference between 0 and 7 for Sunday?',
+        a: 'Both 0 and 7 represent Sunday in standard 5-field Vixie cron; our parser normalizes both identically.'
+      },
+      {
+        q: 'How do Day-of-Month and Day-of-Week interact if both are specified?',
+        a: 'In standard cron, if both day-of-month and day-of-week are non-wildcard, execution happens when EITHER condition matches.'
+      }
+    ]
+  },
+  {
+    slug: 'url-slug-parser',
+    name: 'URL Parser, Tracking Stripper & Batch SEO Slug Generator',
+    shortName: 'URL Cleaner & SEO Slug',
+    category: 'SEO & Meta',
+    applicationCategory: 'DeveloperApplication',
+    badge: 'UTM Stripper + Slugs',
+    tagline: 'Inspect URL parts, strip fbclid/gclid/utm tracking parameters, and batch-convert article titles into clean SEO slugs.',
+    seoTitle: 'URL Parser, Tracking Stripper & SEO Slug Generator | ClickMeDesign Tools',
+    seoDescription:
+      'Break down URLs into protocol, host, path, and query parameters, strip tracking tags (utm, fbclid, gclid), and batch-generate clean SEO URL slugs in your browser.',
+    keywords: 'url parser, remove utm parameters, seo slug generator, url cleaner, query string parser',
+    promoTarget: 'cleanpage',
+    relatedSlugs: ['qr-utm-builder', 'og-meta-generator', 'robots-schema-generator', 'word-keyword-counter'],
+    features: [
+      'Highlights tracking query parameters (utm_*, fbclid, gclid, mc_cid) and removes them in 1 click',
+      'Clean protocol, hostname, path, hash, and key/value parameter inspector',
+      'Batch multi-line headline-to-SEO-slug generator with optional English stop-word removal'
+    ],
+    howTo: [
+      'Paste any messy marketing URL to inspect query parameters and copy a stripped canonical link.',
+      'Or switch to Batch SEO Slug Generator and paste multiple blog/product titles.',
+      'Toggle stop-word removal and copy clean hyphenated slugs immediately.'
+    ],
+    faqs: [
+      {
+        q: 'Why strip utm_*, fbclid, and gclid parameters before sharing or indexing?',
+        a: 'Tracking parameters create duplicate URL variations; keeping canonical URLs clean prevents crawl-budget waste and makes shared links trustworthy.'
+      },
+      {
+        q: 'Should SEO URL slugs remove stop words like "the", "a", and "of"?',
+        a: 'Removing filler stop words shortens URLs and keeps primary keywords prominent, though readability should always come first.'
+      },
+      {
+        q: 'How are accented characters handled in slugs?',
+        a: 'Unicode NFKD normalization strips diacritics cleanly into ASCII characters before hyphenation.'
+      },
+      {
+        q: 'Are inspected URLs logged anywhere?',
+        a: 'No — parsing uses native browser URL() constructors entirely offline.'
+      }
+    ]
+  },
+  {
+    slug: 'csp-header-generator',
+    name: 'HTTP Security Headers & CSP Generator',
+    shortName: 'CSP & Security Headers',
+    category: 'Developer & Data',
+    applicationCategory: 'DeveloperApplication',
+    badge: 'CF _headers + Nginx',
+    tagline: 'Build Content-Security-Policy (CSP), HSTS & X-Frame-Options headers and export for Cloudflare Pages, Nginx, or Vercel.',
+    seoTitle: 'HTTP Security Headers & CSP Policy Generator | ClickMeDesign Tools',
+    seoDescription:
+      'Generate hardened Content-Security-Policy (CSP), HSTS, Referrer-Policy, and X-Frame-Options configs ready for Cloudflare Pages _headers, Nginx, and vercel.json.',
+    keywords: 'csp generator, content security policy generator, cloudflare _headers security, http security headers, nginx security headers',
+    promoTarget: 'apify',
+    relatedSlugs: ['robots-schema-generator', 'jwt-decoder', 'text-diff-checker', 'uuid-password-generator'],
+    features: [
+      'Builds complete Content-Security-Policy directives (default-src, script-src, style-src, img-src, frame-ancestors)',
+      'One-click format switching for Cloudflare Pages _headers, Nginx add_header, and vercel.json',
+      'Includes HSTS preload, X-Content-Type-Options: nosniff, and strict Referrer-Policy'
+    ],
+    howTo: [
+      'Customize allowed origins for scripts, styles, images, and API connect-src domains.',
+      'Choose target format: Cloudflare Pages _headers, Nginx, or Vercel JSON.',
+      'Copy or download the file into your deployment root and test headers after deploy.'
+    ],
+    faqs: [
+      {
+        q: 'Where do I put the _headers file in Cloudflare Pages?',
+        a: 'Place _headers at the root of your published static build output directory (e.g. dist/_headers) — Cloudflare Pages applies it automatically.'
+      },
+      {
+        q: 'Why set frame-ancestors alongside X-Frame-Options?',
+        a: 'frame-ancestors in CSP supersedes X-Frame-Options in modern browsers while X-Frame-Options covers legacy clients against clickjacking.'
+      },
+      {
+        q: 'When should I avoid unsafe-inline in script-src?',
+        a: 'Avoid unsafe-inline in script-src whenever possible; prefer external module scripts or cryptographic nonces to stop XSS.'
+      },
+      {
+        q: 'Does HSTS preload require subdomains to support HTTPS?',
+        a: 'Yes — only enable includeSubDomains and preload once every subdomain serves valid HTTPS.'
+      }
+    ]
+  },
+  {
+    slug: 'uuid-password-generator',
+    name: 'UUID v4/v7, API Key & Secure Password Generator',
+    shortName: 'UUID v7 & CSPRNG Keys',
+    category: 'Developer & Data',
+    applicationCategory: 'DeveloperApplication',
+    badge: 'Web Crypto CSPRNG',
+    tagline: 'Batch-generate RFC UUID v4, time-ordered UUID v7, prefixed API keys, and high-entropy passwords via Web Crypto CSPRNG.',
+    seoTitle: 'UUID v4/v7, API Key & Secure Password Generator | ClickMeDesign Tools',
+    seoDescription:
+      'Generate cryptographically random UUID v4, sortable UUID v7 database IDs, prefixed API keys, and high-entropy passwords locally using window.crypto.getRandomValues().',
+    keywords: 'uuid v7 generator, uuid v4 generator, api key generator, secure password generator, web crypto csprng',
+    promoTarget: 'apify',
+    relatedSlugs: ['jwt-decoder', 'csp-header-generator', 'timestamp-converter', 'json-typescript'],
+    features: [
+      'True Web Crypto CSPRNG (window.crypto.getRandomValues) — never uses weak Math.random()',
+      'Supports RFC 9562 time-ordered UUID v7 for high-throughput SQL/Postgres B-tree primary keys',
+      'Generates batch API keys with custom prefixes and passwords with live entropy bit ratings'
+    ],
+    howTo: [
+      'Select UUID v4, UUID v7, API Key, or Password mode and set batch count (1–50).',
+      'Adjust length, character sets, or custom API key prefix (e.g. cmd_live_).',
+      'Copy all generated IDs or click Regenerate Batch anytime.'
+    ],
+    faqs: [
+      {
+        q: 'Why choose UUID v7 over UUID v4 for database primary keys?',
+        a: 'UUID v7 embeds a 48-bit Unix millisecond timestamp prefix so inserts remain roughly sequential, preventing Postgres/MySQL B-tree index fragmentation.'
+      },
+      {
+        q: 'Is this generator cryptographically secure?',
+        a: 'Yes. It reads directly from your browser CSPRNG via window.crypto.getRandomValues() with zero network transmission.'
+      },
+      {
+        q: 'How many bits of entropy is considered safe for passwords and API keys?',
+        a: 'Aim for at least 80–96 bits for user passwords and 128+ bits for service API secrets.'
+      },
+      {
+        q: 'Are generated secrets ever stored or logged?',
+        a: 'No. Everything stays purely in ephemeral browser tab memory.'
+      }
+    ]
+  },
+  {
+    slug: 'px-rem-tailwind-converter',
+    name: 'CSS PX/REM Converter, Tailwind Scale & Fluid clamp()',
+    shortName: 'PX/REM & Fluid clamp()',
+    category: 'Design & CSS',
+    applicationCategory: 'DesignApplication',
+    badge: 'Fluid Typography',
+    tagline: 'Convert PX, REM, PT, and nearest Tailwind spacing classes instantly, plus generate responsive CSS clamp() typography.',
+    seoTitle: 'CSS PX to REM Converter, Tailwind Scale & Fluid clamp() | ClickMeDesign Tools',
+    seoDescription:
+      'Convert pixels to REM/PT and Tailwind CSS spacing tokens, and calculate responsive CSS clamp() fluid typography between mobile and desktop viewports.',
+    keywords: 'px to rem converter, tailwind spacing scale, css clamp generator, fluid typography calculator, rem calculator',
+    promoTarget: 'cleanpage',
+    relatedSlugs: ['css-generator', 'wcag-color-contrast', 'aspect-ratio-calculator', 'svg-optimizer'],
+    features: [
+      'Bidirectional PX ↔ REM ↔ PT conversion with customizable root font-size (default 16px)',
+      'Interactive Tailwind spacing & font-size token cheat sheet (0.5 through 24)',
+      'Zero-media-query CSS clamp(min, vw, max) fluid typography generator'
+    ],
+    howTo: [
+      'Enter any pixel or REM value (or click a Tailwind scale token tile on the right).',
+      'Use the Fluid clamp() section to set mobile min font size, desktop max font size, and viewport bounds.',
+      'Copy the generated font-size: clamp(...) rule directly into your CSS.'
+    ],
+    faqs: [
+      {
+        q: 'Why prefer REM over PX for web typography and spacing?',
+        a: 'REM scales proportionally when users adjust their browser default font size, improving WCAG accessibility across devices.'
+      },
+      {
+        q: 'How does CSS clamp() eliminate multiple breakpoint media queries?',
+        a: 'clamp(min, preferred_vw, max) interpolates smoothly with viewport width while capping sizes at exact minimum and maximum thresholds.'
+      },
+      {
+        q: 'Can browser zoom still scale clamp() text safely?',
+        a: 'Because our preferred formula anchors a rem offset alongside vw (e.g. 0.75rem + 2.5vw), browser zoom continues to scale text cleanly.'
+      },
+      {
+        q: 'What is 1 Tailwind spacing unit in pixels?',
+        a: 'By default in Tailwind CSS, 1 unit equals 0.25rem = 4px (so p-4 = 16px, p-6 = 24px, p-8 = 32px).'
+      }
+    ]
+  },
+  {
+    slug: 'sql-formatter',
+    name: 'SQL Formatter, Beautifier & Minifier',
+    shortName: 'SQL Beautifier & Minify',
+    category: 'Developer & Data',
+    applicationCategory: 'DeveloperApplication',
+    badge: 'String-Safe Parser',
+    tagline: 'Format messy single-line SQL queries into readable clauses with keyword casing, or minify queries safely.',
+    seoTitle: 'SQL Formatter, Query Beautifier & Minifier | ClickMeDesign Tools',
+    seoDescription:
+      'Format, indent, and beautify SQL SELECT/JOIN/WHERE/GROUP BY queries in your browser without altering quoted string literals, or minify SQL to one line.',
+    keywords: 'sql formatter, sql beautifier, format sql online, sql minifier, pretty print sql',
+    promoTarget: 'apify',
+    relatedSlugs: ['json-typescript', 'json-csv-converter', 'text-diff-checker', 'regex-tester'],
+    features: [
+      'Breaks SELECT, FROM, JOIN, WHERE, GROUP BY, ORDER BY, and CTE WITH clauses onto clean indented lines',
+      'String-literal masking guarantees quoted values and identifiers stay untouched',
+      'Toggle UPPERCASE / lowercase SQL keywords and switch between Beautify or Minify'
+    ],
+    howTo: [
+      'Paste any long or minified SQL query into the input editor.',
+      'Toggle UPPERCASE keywords if preferred, or click Minify for compact log/API usage.',
+      'Copy the formatted SQL directly into Postgres, MySQL, SQLite, or BigQuery.'
+    ],
+    faqs: [
+      {
+        q: 'Does formatting change keywords inside quoted string values?',
+        a: 'No. Our formatter masks single- and double-quoted SQL strings before formatting keywords and restores them verbatim.'
+      },
+      {
+        q: 'Which SQL dialects are supported?',
+        a: 'Standard ANSI SQL, PostgreSQL, MySQL, SQLite, SQL Server, and Snowflake queries format cleanly.'
+      },
+      {
+        q: 'Does Minify remove SQL comments safely?',
+        a: 'Yes, Minify strips -- line comments and /* */ block comments while preserving quoted string literals.'
+      },
+      {
+        q: 'Are production SQL queries sent to any backend?',
+        a: 'Never — formatting runs 100% inside your browser tab.'
+      }
+    ]
+  },
+  {
+    slug: 'json-csv-converter',
+    name: 'JSON to CSV / YAML & CSV to JSON Converter',
+    shortName: 'JSON ↔ CSV & YAML',
+    category: 'Developer & Data',
+    applicationCategory: 'DeveloperApplication',
+    badge: 'Excel BOM + YAML',
+    tagline: 'Convert JSON arrays to RFC-4180 CSV (with Excel UTF-8 BOM download) or clean YAML, and parse CSV back to typed JSON.',
+    seoTitle: 'JSON to CSV, CSV to JSON & JSON to YAML Converter | ClickMeDesign Tools',
+    seoDescription:
+      'Convert JSON arrays to RFC-4180 CSV or YAML and convert CSV spreadsheets back to typed JSON arrays 100% locally. Includes UTF-8 BOM CSV export for Excel.',
+    keywords: 'json to csv, csv to json, json to yaml, convert api json to excel csv, rfc4180 csv converter',
+    promoTarget: 'apify',
+    relatedSlugs: ['json-typescript', 'html-to-markdown', 'sql-formatter', 'text-diff-checker'],
+    features: [
+      'Auto-discovers union headers across heterogeneous JSON object arrays',
+      'RFC-4180 quoting plus UTF-8 BOM download so Thai and Unicode characters open cleanly in Microsoft Excel',
+      'Includes clean JSON → YAML and typed CSV → JSON modes'
+    ],
+    howTo: [
+      'Paste a JSON array of objects (or raw CSV data when using CSV → JSON).',
+      'Select JSON → CSV, JSON → YAML, or CSV → JSON output tab.',
+      'Copy output or download the .csv / .yaml / .json file immediately.'
+    ],
+    faqs: [
+      {
+        q: 'Why does Excel sometimes scramble UTF-8/Thai text in downloaded CSVs?',
+        a: 'Excel expects a UTF-8 Byte Order Mark (BOM) at the start of CSV files; our Download File button prepends \\uFEFF automatically for CSV exports.'
+      },
+      {
+        q: 'What if objects inside a JSON array have different optional keys?',
+        a: 'The converter scans all objects first to build a complete union of header columns before filling rows.'
+      },
+      {
+        q: 'Does CSV → JSON infer numbers and booleans?',
+        a: 'Yes, numeric strings, true/false, and null values are converted into native JSON types automatically.'
+      },
+      {
+        q: 'Can I convert Apify scraper JSON exports to Excel CSV here?',
+        a: 'Yes! Paste JSON datasets exported from Apify Actors or APIs directly into the tool with zero upload limits.'
+      }
+    ]
+  },
+  {
+    slug: 'text-diff-checker',
+    name: 'Text & Code Diff Checker (Unified .patch Export)',
+    shortName: 'Text & Code Diff',
+    category: 'Developer & Data',
+    applicationCategory: 'DeveloperApplication',
+    badge: 'LCS + .patch',
+    tagline: 'Compare two blocks of text, JSON, or config files line-by-line with additions, deletions, stats, and unified patch export.',
+    seoTitle: 'Online Text & Code Diff Checker (100% Private) | ClickMeDesign Tools',
+    seoDescription:
+      'Compare code, JSON configs, or text blocks line-by-line in your browser using an LCS diff engine. Highlight additions/removals and export unified .patch files.',
+    keywords: 'diff checker, compare text online, code diff tool, unified patch generator, json diff checker',
+    promoTarget: 'apify',
+    relatedSlugs: ['json-typescript', 'sql-formatter', 'regex-tester', 'csp-header-generator'],
+    features: [
+      'True Longest Common Subsequence (LCS) line diffing with dual-gutter line numbers',
+      'Optional Ignore Whitespace toggle for comparing reformatted configs',
+      'Generates standard unified diff (.patch) format ready for git apply'
+    ],
+    howTo: [
+      'Paste original text/code on the left and modified text/code on the right.',
+      'Inspect green additions (+) and red deletions (-) alongside line numbers.',
+      'Click Copy .patch if you need a portable unified diff snippet.'
+    ],
+    faqs: [
+      {
+        q: 'How does LCS diff differ from naive line-by-line index comparison?',
+        a: 'If you insert 1 line near the top of a file, naive comparison marks every subsequent line changed; LCS realigns matching lines cleanly.'
+      },
+      {
+        q: 'Can I compare sensitive .env or config files safely?',
+        a: 'Yes — zero bytes leave your browser tab.'
+      },
+      {
+        q: 'What does Ignore Whitespace do?',
+        a: 'It normalizes leading/trailing spaces and repeated whitespace so indentation shifts do not clutter real content changes.'
+      },
+      {
+        q: 'Is the exported .patch compatible with git?',
+        a: 'Yes, it emits standard unified diff headers (--- / +++ / @@).'
+      }
+    ]
+  },
+  {
+    slug: 'word-keyword-counter',
+    name: 'Word, Reading Time & SEO Keyword Density Analyzer',
+    shortName: 'Word & Keyword Density',
+    category: 'SEO & Meta',
+    applicationCategory: 'BusinessApplication',
+    badge: 'SEO Copy Analyzer',
+    tagline: 'Count words, characters, sentences, reading/speaking time, and inspect top keyword density (%) for SEO copywriting.',
+    seoTitle: 'Word Counter, Reading Time & SEO Keyword Density Tool | ClickMeDesign Tools',
+    seoDescription:
+      'Analyze article word count, character limits, reading and speaking times, and top keyword density percentages directly in your browser for cleaner SEO writing.',
+    keywords: 'word counter, keyword density checker, reading time calculator, seo content analyzer, character counter',
+    promoTarget: 'cleanpage',
+    relatedSlugs: ['og-meta-generator', 'url-slug-parser', 'html-to-markdown', 'robots-schema-generator'],
+    features: [
+      'Real-time counts for words, characters (with/without spaces), sentences, and paragraphs',
+      'Reading time (~225 WPM) and presentation speaking time (~135 WPM) estimates',
+      'Top 12 terms ranked by occurrence and density % with stop-word filtering'
+    ],
+    howTo: [
+      'Paste blog copy, landing page copy, or ad drafts into the text area.',
+      'Check word count, reading time, and character stats immediately.',
+      'Review Top Terms & Density (%) to spot accidental keyword stuffing or missing focus topics.'
+    ],
+    faqs: [
+      {
+        q: 'What is a natural SEO keyword density percentage?',
+        a: 'Most modern SEO guides stay around 0.8%–2.0% for primary topics while covering semantic variations naturally rather than repeating exact phrases.'
+      },
+      {
+        q: 'How is reading time calculated?',
+        a: 'We use standard adult silent reading speed (~225 words per minute) and presentation speaking pace (~135 words per minute).'
+      },
+      {
+        q: 'Why filter English stop words in the keyword table?',
+        a: 'Filtering words like "the", "and", and "of" surfaces actual topical keywords immediately; you can uncheck Ignore Stop Words anytime.'
+      },
+      {
+        q: 'Is draft article copy stored on any server?',
+        a: 'No — text analysis happens purely in local browser memory.'
+      }
+    ]
+  },
+  {
+    slug: 'html-entity-encoder',
+    name: 'HTML Entity Encoder & Decoder',
+    shortName: 'HTML Entity Codec',
+    category: 'Developer & Data',
+    applicationCategory: 'DeveloperApplication',
+    badge: 'Named + Hex Entities',
+    tagline: 'Safely escape HTML markup (<, >, &, quotes) into entities or decode messy &amp; / &#x...; scraped strings back to clean UTF-8.',
+    seoTitle: 'HTML Entity Encoder & Decoder (Named + Numeric) | ClickMeDesign Tools',
+    seoDescription:
+      'Convert raw HTML snippets into safe escaped entities or decode named and numeric HTML character references (&amp;, &mdash;, &#x...) back to clean Unicode text.',
+    keywords: 'html entity encoder, html entity decoder, escape html online, html special characters, decode html entities',
+    promoTarget: 'cleanpage',
+    relatedSlugs: ['html-to-markdown', 'jwt-decoder', 'og-meta-generator', 'regex-tester'],
+    features: [
+      'Live bidirectional editing — edit either raw text or encoded HTML entities',
+      'Supports named entities (&amp;, &lt;, &mdash;, &copy;) plus decimal and hexadecimal numeric references',
+      'Optional Encode Non-ASCII mode to escape Unicode characters into &#xHEX; format'
+    ],
+    howTo: [
+      'Paste raw HTML code on the left to escape tags safely for documentation or blog posts.',
+      'Or paste HTML-entity-encoded strings on the right to decode them back to readable UTF-8.',
+      'Copy the encoded or decoded result in one click.'
+    ],
+    faqs: [
+      {
+        q: 'When should I encode HTML entities?',
+        a: 'Escape <, >, &, and quotes whenever rendering user input or HTML code snippets inside HTML attributes or <pre> blocks.'
+      },
+      {
+        q: 'What is the difference between &#39; and &apos;?',
+        a: '&#39; is universally supported across HTML4, HTML5, and older email clients, whereas &apos; originated in XML.'
+      },
+      {
+        q: 'Can this decode numeric hex entities like &#x1F680;?',
+        a: 'Yes — both decimal (&#128640;) and hex (&#x1F680;) Unicode code points decode cleanly.'
+      },
+      {
+        q: 'Need to convert entire scraped HTML pages instead of single strings?',
+        a: 'Use our HTML-to-Markdown converter or CleanPage Edge API for full-page clean extraction.'
+      }
+    ]
+  },
+  {
+    slug: 'timestamp-converter',
+    name: 'Unix Epoch Timestamp & Timezone Converter',
+    shortName: 'Unix Timestamp Tool',
+    category: 'Developer & Data',
+    applicationCategory: 'DeveloperApplication',
+    badge: 'Live Clock + Timezones',
+    tagline: 'Convert Unix seconds/milliseconds or ISO-8601 dates across UTC, Bangkok, New York, London & Tokyo with JS/Python/SQL snippets.',
+    seoTitle: 'Unix Epoch Timestamp & Multi-Timezone Converter | ClickMeDesign Tools',
+    seoDescription:
+      'Convert Unix epoch timestamps (seconds and milliseconds) to ISO-8601 dates and view instant UTC, Bangkok, New York, London, and Tokyo times plus code snippets.',
+    keywords: 'unix timestamp converter, epoch converter, iso 8601 converter, milliseconds to date, epoch time now',
+    promoTarget: 'apify',
+    relatedSlugs: ['cron-generator', 'jwt-decoder', 'uuid-password-generator', 'sql-formatter'],
+    features: [
+      'Auto-detects seconds (10-digit), milliseconds (13-digit), or ISO-8601 date strings',
+      'Live ticking current Unix Epoch clock + relative time calculation ("2h ago", "in 5d")',
+      'Simultaneous display in UTC, Bangkok (ICT), New York (ET), London, and Tokyo plus copyable JS/Python/SQL expressions'
+    ],
+    howTo: [
+      'Paste a Unix epoch number (seconds or milliseconds) or an ISO date string like 2026-11-29T12:00:00Z.',
+      'Or click Use Current Time to inspect the current epoch timestamp.',
+      'Copy the ISO-8601 string or multi-language code snippet below.'
+    ],
+    faqs: [
+      {
+        q: 'How does the converter tell Unix seconds apart from milliseconds?',
+        a: 'Values with absolute magnitude >= 1,000,000,000,000 (13 digits, dates after 2001 in ms) are parsed as milliseconds; smaller integers are parsed as seconds.'
+      },
+      {
+        q: 'What is Unix Epoch time?',
+        a: 'Unix Epoch time measures elapsed seconds (excluding leap seconds) since 1970-01-01T00:00:00Z UTC.'
+      },
+      {
+        q: 'Why store timestamps in UTC / ISO-8601 in APIs?',
+        a: 'UTC avoids daylight-saving jumps and timezone ambiguity, letting client apps format dates in each user’s local timezone.'
+      },
+      {
+        q: 'Does this work with JWT exp and iat claims?',
+        a: 'Yes — JWT exp/iat fields are standard Unix seconds and convert directly here.'
+      }
+    ]
+  },
+  {
+    slug: 'aspect-ratio-calculator',
+    name: 'Aspect Ratio & Social Image Size Calculator',
+    shortName: 'Aspect Ratio & Resize',
+    category: 'Design & CSS',
+    applicationCategory: 'DesignApplication',
+    badge: 'OG + Reels + CSS',
+    tagline: 'Find exact aspect ratios (16:9, 9:16, 1.91:1), solve proportional resize dimensions, and copy CSS aspect-ratio rules.',
+    seoTitle: 'Aspect Ratio Calculator & Social Image Size Solver | ClickMeDesign Tools',
+    seoDescription:
+      'Calculate simplified aspect ratios (16:9, 9:16, 4:5, 1.91:1), solve proportional image resize dimensions, and generate CSS aspect-ratio rules with social media presets.',
+    keywords: 'aspect ratio calculator, image resize ratio, 16:9 calculator, css aspect ratio, og image ratio',
+    promoTarget: 'cleanpage',
+    relatedSlugs: ['image-compressor', 'og-meta-generator', 'px-rem-tailwind-converter', 'css-generator'],
+    features: [
+      'One-click presets for YouTube (16:9), Reels/TikTok (9:16), OpenGraph (1200x630), Instagram (4:5), and Square (1:1)',
+      'Proportional resize solver: enter any new width or height to compute the exact matching dimension',
+      'Live visual proportion preview and ready-to-paste CSS aspect-ratio declaration'
+    ],
+    howTo: [
+      'Click a social/video preset or type your base pixel width and height.',
+      'Use the Proportional Resize Solver to calculate crisp scaled dimensions without stretching.',
+      'Copy the generated CSS aspect-ratio property for responsive containers.'
+    ],
+    faqs: [
+      {
+        q: 'What aspect ratio is 1200 x 630 for OpenGraph images?',
+        a: '1200 x 630 simplifies to 40:21 (approx. 1.905:1), the standard social card ratio across LinkedIn, X/Twitter, and Facebook.'
+      },
+      {
+        q: 'Does CSS aspect-ratio prevent Cumulative Layout Shift (CLS)?',
+        a: 'Yes! Setting width/height HTML attributes or CSS aspect-ratio reserves exact box space before images finish loading, eliminating CLS.'
+      },
+      {
+        q: 'What dimensions are best for vertical Reels, TikTok, and YouTube Shorts?',
+        a: '1080 x 1920 pixels (9:16 portrait) is the universal crisp standard for vertical video platforms.'
+      },
+      {
+        q: 'How is the simplified ratio calculated?',
+        a: 'We compute the Greatest Common Divisor (GCD) of width and height using Euclid’s algorithm.'
+      }
+    ]
   }
 ];
 
@@ -530,7 +1085,10 @@ export function getToolBySlug(slug) {
 }
 
 export function getRelatedTools(tool) {
-  return tool.relatedSlugs
-    .map((slug) => getToolBySlug(slug))
-    .filter(Boolean);
+  return tool.relatedSlugs.map((slug) => getToolBySlug(slug)).filter(Boolean);
+}
+
+export function getToolsByCategory(categoryId) {
+  if (!categoryId || categoryId === 'all') return TOOLS;
+  return TOOLS.filter((t) => t.category === categoryId);
 }

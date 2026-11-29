@@ -1,3 +1,4 @@
+import { GUIDES } from '../config/guides.mjs';
 import { MONETIZATION } from '../config/monetization.mjs';
 import { SITE } from '../config/site.mjs';
 import { TOOL_CATEGORIES, TOOLS } from '../config/tools.mjs';
@@ -106,6 +107,22 @@ export function renderHomePage() {
     </section>
 
     <section class="wrap" style="margin-top:24px;">
+      <div class="seo-box" style="margin-bottom:24px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <h2 style="margin:0;">Technical SEO &amp; Engineering Cheat Sheets</h2>
+          <a href="/guides/" class="btn btn-secondary btn-sm">View All Guides →</a>
+        </div>
+        <div class="related-grid">
+          ${GUIDES.map(
+            (g) => `
+            <a class="related-card" href="/guides/${g.slug}/">
+              <strong>${escapeHtml(g.shortTitle)}</strong>
+              <span>${escapeHtml(g.summary)}</span>
+            </a>`
+          ).join('')}
+        </div>
+      </div>
+
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;">
         <div class="synergy-banner" style="margin-top:0;">
           <div>
@@ -151,11 +168,11 @@ export function renderHomePage() {
   `;
 
   return renderLayout({
-    title: `${SITE.name} — 12 Free Client-Side Web, Design & Technical SEO Utilities`,
+    title: `${SITE.name} — ${TOOLS.length} Free Client-Side Web, Design & Technical SEO Utilities`,
     description:
-      'Free browser-based web developer, UI designer, and SEO utilities: OG Meta preview, binary .ico favicon maker, WCAG contrast checker, WebP compressor, JSON-to-TypeScript, QR/UTM & JSON-LD.',
+      `Free browser-based web developer, UI designer, and SEO utilities (${TOOLS.length} tools): OG Meta preview, binary .ico favicon, WCAG contrast, WebP compressor, JSON-to-TypeScript, Cron, CSP, SQL, Diff & JSON-LD.`,
     keywords:
-      'free web tools, seo tools, open graph generator, favicon ico generator, wcag contrast checker, webp image compressor, json to typescript',
+      'free web tools, seo tools, open graph generator, favicon ico generator, wcag contrast checker, webp image compressor, json to typescript, cron generator, sql formatter',
     canonicalPath: '/',
     jsonLdBlocks,
     activeNav: 'home',

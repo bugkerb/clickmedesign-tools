@@ -4,8 +4,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { GUIDES } from '../src/config/guides.mjs';
 import { SITE } from '../src/config/site.mjs';
-import { TOOLS } from '../src/config/tools.mjs';
+import { TOOL_CATEGORIES, TOOLS } from '../src/config/tools.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.resolve(__dirname, '..', 'dist');
@@ -25,10 +26,11 @@ function resolveDistTarget(href) {
   return null;
 }
 
-test('dist contains all expected static files, assets, sitemap, robots, and _headers', () => {
+test('dist contains all expected static files, assets, categories, guides, sitemap, robots, and _headers', () => {
   const required = [
     'index.html',
     'tools/index.html',
+    'guides/index.html',
     'about/index.html',
     'privacy/index.html',
     '404.html',
@@ -45,6 +47,12 @@ test('dist contains all expected static files, assets, sitemap, robots, and _hea
   for (const rel of required) {
     assert.ok(fs.existsSync(path.join(DIST, rel)), `Missing dist/${rel}`);
   }
+  for (const c of TOOL_CATEGORIES.filter((x) => x.id !== 'all')) {
+    assert.ok(fs.existsSync(path.join(DIST, `category/${c.slug}/index.html`)), `Missing category ${c.slug}`);
+  }
+  for (const g of GUIDES) {
+    assert.ok(fs.existsSync(path.join(DIST, `guides/${g.slug}/index.html`)), `Missing guide ${g.slug}`);
+  }
   for (const t of TOOLS) {
     assert.ok(fs.existsSync(path.join(DIST, `tools/${t.slug}/index.html`)), `Missing tool HTML ${t.slug}`);
     assert.ok(fs.existsSync(path.join(DIST, `assets/tools/${t.slug}.js`)), `Missing tool JS ${t.slug}`);
@@ -55,8 +63,11 @@ test('all HTML pages have unique titles/descriptions, valid canonicals, valid JS
   const htmlFiles = [
     'index.html',
     'tools/index.html',
+    'guides/index.html',
     'about/index.html',
     'privacy/index.html',
+    ...TOOL_CATEGORIES.filter((x) => x.id !== 'all').map((c) => `category/${c.slug}/index.html`),
+    ...GUIDES.map((g) => `guides/${g.slug}/index.html`),
     ...TOOLS.map((t) => `tools/${t.slug}/index.html`)
   ];
 
@@ -130,7 +141,7 @@ test('sitemap.xml and robots.txt are valid and point strictly to tools.clickmede
 
   const sitemap = readDist('sitemap.xml');
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(locs.length, 4 + TOOLS.length);
+  assert.equal(locs.length, 5 + 4 + GUIDES.length + TOOLS.length);
   for (const loc of locs) {
     assert.ok(loc.startsWith(`${SITE.baseUrl}/`));
     const relPath = loc.slice(SITE.baseUrl.length);

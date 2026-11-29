@@ -93,7 +93,8 @@ export function renderLayout({
 
       <nav class="nav-links" aria-label="Main Navigation">
         <a href="/" ${activeNav === 'home' ? 'aria-current="page"' : ''}>Hub</a>
-        <a href="/tools/" ${activeNav === 'tools' ? 'aria-current="page"' : ''}>All 12 Tools</a>
+        <a href="/tools/" ${activeNav === 'tools' ? 'aria-current="page"' : ''}>All ${TOOLS.length} Tools</a>
+        <a href="/guides/" ${activeNav === 'guides' ? 'aria-current="page"' : ''}>Guides</a>
         <a href="${escapeHtml(SITE.portfolio.cleanpage.utmBase)}&utm_campaign=header_nav" target="_blank" rel="noopener noreferrer">CleanPage API</a>
         <a href="${escapeHtml(SITE.portfolio.apify.utmBase)}&utm_campaign=header_nav" target="_blank" rel="noopener noreferrer">Apify Scrapers</a>
         <a href="/about/" ${activeNav === 'about' ? 'aria-current="page"' : ''}>About</a>
@@ -122,6 +123,11 @@ export function renderLayout({
       </div>
       <div class="footer-links">
         <a href="/tools/">All Tools</a>
+        <a href="/category/seo-meta/">SEO Tools</a>
+        <a href="/category/design-css/">CSS Tools</a>
+        <a href="/category/images-media/">Image Tools</a>
+        <a href="/category/developer-data/">Dev Tools</a>
+        <a href="/guides/">Guides</a>
         <a href="/about/">About</a>
         <a href="/privacy/">Privacy</a>
         <a href="/sitemap.xml">Sitemap</a>

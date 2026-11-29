@@ -3,9 +3,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PNG } from 'pngjs';
 
+import { GUIDES } from './config/guides.mjs';
 import { SITE } from './config/site.mjs';
-import { TOOLS } from './config/tools.mjs';
+import { TOOL_CATEGORIES, TOOLS } from './config/tools.mjs';
 import { encodeIcoFromPngs } from './core/favicon.mjs';
+import { renderCategoryPage, renderGuidePage, renderGuidesIndexPage } from './templates/guides.mjs';
 import { renderHomePage } from './templates/home.mjs';
 import { renderToolPage } from './templates/tool-page.mjs';
 import {
@@ -153,9 +155,22 @@ function buildSitemapXml() {
   const staticPaths = [
     { path: '/', priority: '1.0', changefreq: 'weekly' },
     { path: '/tools/', priority: '0.9', changefreq: 'weekly' },
+    { path: '/guides/', priority: '0.9', changefreq: 'weekly' },
     { path: '/about/', priority: '0.5', changefreq: 'monthly' },
     { path: '/privacy/', priority: '0.4', changefreq: 'monthly' }
   ];
+
+  const categoryPaths = TOOL_CATEGORIES.filter((c) => c.id !== 'all').map((c) => ({
+    path: `/category/${c.slug}/`,
+    priority: '0.85',
+    changefreq: 'weekly'
+  }));
+
+  const guidePaths = GUIDES.map((g) => ({
+    path: `/guides/${g.slug}/`,
+    priority: '0.85',
+    changefreq: 'weekly'
+  }));
 
   const toolPaths = TOOLS.map((t) => ({
     path: `/tools/${t.slug}/`,
@@ -163,7 +178,7 @@ function buildSitemapXml() {
     changefreq: 'weekly'
   }));
 
-  const urls = [...staticPaths, ...toolPaths]
+  const urls = [...staticPaths, ...categoryPaths, ...guidePaths, ...toolPaths]
     .map(
       (u) => `  <url>
     <loc>${SITE.baseUrl}${u.path}</loc>
@@ -233,9 +248,19 @@ function main() {
   // Render pages
   writeOut('index.html', renderHomePage());
   writeOut('tools/index.html', renderToolsDirectoryPage());
+  writeOut('guides/index.html', renderGuidesIndexPage());
   writeOut('about/index.html', renderAboutPage());
   writeOut('privacy/index.html', renderPrivacyPage());
   writeOut('404.html', render404Page());
+
+  const categories = TOOL_CATEGORIES.filter((c) => c.id !== 'all');
+  for (const cat of categories) {
+    writeOut(`category/${cat.slug}/index.html`, renderCategoryPage(cat));
+  }
+
+  for (const guide of GUIDES) {
+    writeOut(`guides/${guide.slug}/index.html`, renderGuidePage(guide));
+  }
 
   for (const tool of TOOLS) {
     writeOut(`tools/${tool.slug}/index.html`, renderToolPage(tool));
@@ -246,7 +271,9 @@ function main() {
   writeOut('robots.txt', buildRobots());
   writeOut('_headers', buildHeaders());
 
-  console.log(`Built ${TOOLS.length} tool pages + 5 hub/static pages into ${DIST}`);
+  console.log(
+    `Built ${TOOLS.length} tool pages + ${categories.length} category hubs + ${GUIDES.length} SEO guides + 6 hub/static pages into ${DIST}`
+  );
 }
 
 main();
