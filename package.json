@@ -1,0 +1,30 @@
+{
+  "name": "clickmedesign-tools",
+  "version": "1.0.0",
+  "description": "ClickMeDesign SEO Tools — Fast, 100% client-side web, design, and developer utilities deployed on Cloudflare Pages (tools.clickmedesign.com).",
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "dev": "npm run build && wrangler pages dev dist",
+    "test:core": "node --test tests/core.test.mjs",
+    "test:seo": "node --test tests/build-seo.test.mjs",
+    "test:e2e": "node tests/browser-e2e.mjs",
+    "test": "npm run build && npm run test:core && npm run test:seo && npm run test:e2e",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name clickmedesign-tools --branch main"
+  },
+  "keywords": [
+    "web-tools",
+    "developer-tools",
+    "seo-tools",
+    "design-tools",
+    "cloudflare-pages",
+    "client-side"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "jsqr": "^1.4.0",
+    "playwright-core": "^1.50.0",
+    "pngjs": "^7.0.0",
+    "wrangler": "^4.169.1"
+  }
+}
