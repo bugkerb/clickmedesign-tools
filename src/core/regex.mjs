@@ -15,7 +15,7 @@ export const REGEX_PRESETS = [
     label: 'HTTPS URL + Host',
     pattern: 'https?:\\/\\/([a-zA-Z0-9.-]+)(:[0-9]+)?(\\/[^\\s"\'<>]*)?',
     flags: 'g',
-    sample: 'Docs at https://tools.clickmedesign.com/tools/regex-tester/ and https://apify.com/bugkerb.'
+    sample: 'Docs at https://tools.clickmedesign.com/tools/regex-tester/ and https://tools.clickmedesign.com/guides/.'
   },
   {
     id: 'hex',

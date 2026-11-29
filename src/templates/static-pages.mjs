@@ -67,7 +67,7 @@ export function renderAboutPage() {
         <p style="color:var(--text-soft);">
           When you do need server-side batch automation — such as extracting clean Markdown from live external URLs past CORS restrictions or running scheduled web scrapers — check out our sister developer products:
           <a href="${escapeHtml(SITE.portfolio.cleanpage.utmBase)}&utm_campaign=about_page" target="_blank" rel="noopener noreferrer">CleanPage Edge API</a> and
-          <a href="${escapeHtml(SITE.portfolio.apify.utmBase)}&utm_campaign=about_page" target="_blank" rel="noopener noreferrer">Bugkerb Apify Actors</a>.
+          <a href="${escapeHtml(SITE.portfolio.apify.utmBase)}&utm_campaign=about_page" target="_blank" rel="noopener noreferrer">Apify Cloud Actors</a>.
         </p>
       </div>
     </section>

@@ -26,7 +26,7 @@ export const SITE = {
       ctaLabel: 'Try CleanPage Free on RapidAPI'
     },
     apify: {
-      name: 'Bugkerb Automation & Scraper Suite',
+      name: 'Cloud Automation & Scraper Suite',
       owner: 'Apify Store',
       url: 'https://apify.com/bugkerb',
       utmBase: 'https://apify.com/bugkerb?utm_source=tools.clickmedesign.com&utm_medium=referral',
