@@ -73,15 +73,19 @@ export const MONETIZATION = {
 };
 
 export function getContextualPortfolioPromo(promoTarget, toolSlug) {
-  if (promoTarget === 'apify') {
-    return {
-      ...SITE.portfolio.apify,
-      href: `${SITE.portfolio.apify.utmBase}&utm_campaign=${encodeURIComponent(toolSlug)}`
-    };
-  }
+  const target = SITE.portfolio[promoTarget] || SITE.portfolio.cleanpage;
   return {
-    ...SITE.portfolio.cleanpage,
-    href: `${SITE.portfolio.cleanpage.utmBase}&utm_campaign=${encodeURIComponent(toolSlug)}`
+    ...target,
+    href: `${target.utmBase}&utm_campaign=${encodeURIComponent(toolSlug)}`
+  };
+}
+
+export function getSecondaryPortfolioPromo(promoTarget, toolSlug) {
+  const fallbackKey = promoTarget === 'apify' ? 'cleanpage' : 'apify';
+  const target = SITE.portfolio[fallbackKey];
+  return {
+    ...target,
+    href: `${target.utmBase}&utm_campaign=slot_${encodeURIComponent(toolSlug)}`
   };
 }
 

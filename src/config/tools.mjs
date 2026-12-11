@@ -487,7 +487,7 @@ export const TOOLS = [
     seoDescription:
       'Safely decode JSON Web Tokens (JWT) offline in your browser. Inspect header algorithms, claims, exp/iat timestamps, and convert UTF-8 text to Base64 or Base64url.',
     keywords: 'jwt decoder, jwt inspector offline, base64url encoder, decode jwt token, jwt expiration checker',
-    promoTarget: 'apify',
+    promoTarget: 'mailcheck',
     relatedSlugs: ['uuid-password-generator', 'csp-header-generator', 'json-typescript', 'timestamp-converter'],
     features: [
       '100% air-gapped client-side JWT inspection — never paste bearer tokens into server-logged tools',
@@ -530,7 +530,7 @@ export const TOOLS = [
     seoDescription:
       'Test and debug JavaScript regular expressions online with live match highlighting, capture group breakdown, replace preview, and ready-to-use email/URL/date patterns.',
     keywords: 'regex tester, javascript regex debugger, regular expression tester, regex pattern library, regex replace preview',
-    promoTarget: 'apify',
+    promoTarget: 'mailcheck',
     relatedSlugs: ['json-typescript', 'text-diff-checker', 'url-slug-parser', 'jwt-decoder'],
     features: [
       'Real-time inline match highlighting with alternating capture-group visibility and match index spans',
@@ -574,7 +574,7 @@ export const TOOLS = [
     seoDescription:
       'Build and validate 5-field Linux/Cloudflare cron expressions online. Translate schedules into plain English and preview the next 5 UTC execution timestamps instantly.',
     keywords: 'cron generator, crontab guru alternative, cron expression explainer, cloudflare cron schedule, cron next runs',
-    promoTarget: 'apify',
+    promoTarget: 'netintel',
     relatedSlugs: ['timestamp-converter', 'json-typescript', 'regex-tester', 'robots-schema-generator'],
     features: [
       'Interactive 5-field editor (minute, hour, day-of-month, month, weekday) with instant validation',
@@ -617,7 +617,7 @@ export const TOOLS = [
     seoDescription:
       'Break down URLs into protocol, host, path, and query parameters, strip tracking tags (utm, fbclid, gclid), and batch-generate clean SEO URL slugs in your browser.',
     keywords: 'url parser, remove utm parameters, seo slug generator, url cleaner, query string parser',
-    promoTarget: 'cleanpage',
+    promoTarget: 'netintel',
     relatedSlugs: ['qr-utm-builder', 'og-meta-generator', 'robots-schema-generator', 'word-keyword-counter'],
     features: [
       'Highlights tracking query parameters (utm_*, fbclid, gclid, mc_cid) and removes them in 1 click',
@@ -660,7 +660,7 @@ export const TOOLS = [
     seoDescription:
       'Generate hardened Content-Security-Policy (CSP), HSTS, Referrer-Policy, and X-Frame-Options configs ready for Cloudflare Pages _headers, Nginx, and vercel.json.',
     keywords: 'csp generator, content security policy generator, cloudflare _headers security, http security headers, nginx security headers',
-    promoTarget: 'apify',
+    promoTarget: 'netintel',
     relatedSlugs: ['robots-schema-generator', 'jwt-decoder', 'text-diff-checker', 'uuid-password-generator'],
     features: [
       'Builds complete Content-Security-Policy directives (default-src, script-src, style-src, img-src, frame-ancestors)',
@@ -703,7 +703,7 @@ export const TOOLS = [
     seoDescription:
       'Generate cryptographically random UUID v4, sortable UUID v7 database IDs, prefixed API keys, and high-entropy passwords locally using window.crypto.getRandomValues().',
     keywords: 'uuid v7 generator, uuid v4 generator, api key generator, secure password generator, web crypto csprng',
-    promoTarget: 'apify',
+    promoTarget: 'mailcheck',
     relatedSlugs: ['jwt-decoder', 'csp-header-generator', 'timestamp-converter', 'json-typescript'],
     features: [
       'True Web Crypto CSPRNG (window.crypto.getRandomValues) — never uses weak Math.random()',

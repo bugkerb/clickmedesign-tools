@@ -123,7 +123,7 @@ export function renderHomePage() {
         </div>
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;">
         <div class="synergy-banner" style="margin-top:0;">
           <div>
             <span class="badge-mono">${escapeHtml(SITE.portfolio.cleanpage.badge)}</span>
@@ -131,6 +131,24 @@ export function renderHomePage() {
             <p>${escapeHtml(SITE.portfolio.cleanpage.description)}</p>
           </div>
           <a class="btn btn-primary" href="${escapeHtml(SITE.portfolio.cleanpage.utmBase)}&utm_campaign=home_synergy" target="_blank" rel="noopener noreferrer">${escapeHtml(SITE.portfolio.cleanpage.ctaLabel)}</a>
+        </div>
+
+        <div class="synergy-banner" style="margin-top:0;">
+          <div>
+            <span class="badge-mono">${escapeHtml(SITE.portfolio.mailcheck.badge)}</span>
+            <h3>${escapeHtml(SITE.portfolio.mailcheck.name)}</h3>
+            <p>${escapeHtml(SITE.portfolio.mailcheck.description)}</p>
+          </div>
+          <a class="btn btn-primary" href="${escapeHtml(SITE.portfolio.mailcheck.utmBase)}&utm_campaign=home_synergy" target="_blank" rel="noopener noreferrer">${escapeHtml(SITE.portfolio.mailcheck.ctaLabel)}</a>
+        </div>
+
+        <div class="synergy-banner" style="margin-top:0;">
+          <div>
+            <span class="badge-mono">${escapeHtml(SITE.portfolio.netintel.badge)}</span>
+            <h3>${escapeHtml(SITE.portfolio.netintel.name)}</h3>
+            <p>${escapeHtml(SITE.portfolio.netintel.description)}</p>
+          </div>
+          <a class="btn btn-primary" href="${escapeHtml(SITE.portfolio.netintel.utmBase)}&utm_campaign=home_synergy" target="_blank" rel="noopener noreferrer">${escapeHtml(SITE.portfolio.netintel.ctaLabel)}</a>
         </div>
 
         <div class="synergy-banner" style="margin-top:0;">

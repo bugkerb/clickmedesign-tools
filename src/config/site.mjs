@@ -20,21 +20,45 @@ export const SITE = {
       utmBase:
         'https://rapidapi.com/jiratthapol/api/cleanpage-web-to-markdown-metadata-tech-stack?utm_source=tools.clickmedesign.com&utm_medium=referral',
       badge: 'Edge API • Free Tier',
-      headline: 'Automate URL-to-Markdown & Metadata Extraction at Scale',
+      headline: 'Automate URL-to-Markdown, Metadata & Tech-Stack Extraction',
       description:
-        'Converting pasted HTML here? Need to extract LLM-ready Markdown, OpenGraph, JSON-LD & tech-stack signals from live URLs via API? Call CleanPage Edge API in milliseconds.',
+        'Need LLM-ready Markdown, OpenGraph, JSON-LD & tech-stack signals from live URLs via API? Call CleanPage Edge API globally in milliseconds ($0 Free Tier).',
       ctaLabel: 'Try CleanPage Free on RapidAPI'
     },
+    mailcheck: {
+      name: 'MailCheck Edge API',
+      owner: 'ClickMeDesign Edge Lab',
+      url: 'https://rapidapi.com/jiratthapol/api/mailcheck-email-disposable-mx-spf-dmarc-validator',
+      utmBase:
+        'https://rapidapi.com/jiratthapol/api/mailcheck-email-disposable-mx-spf-dmarc-validator?utm_source=tools.clickmedesign.com&utm_medium=referral',
+      badge: 'Email Security API • Free Tier',
+      headline: 'Block Disposable Emails & Audit MX / SPF / DMARC at the Edge',
+      description:
+        'Validating signups or cleaning lead lists? Detect 200+ burner domains, catch typos, and grade MX/SPF/DMARC security in sub-50ms via MailCheck Edge API.',
+      ctaLabel: 'Try MailCheck Free on RapidAPI'
+    },
+    netintel: {
+      name: 'NetIntel Edge API',
+      owner: 'ClickMeDesign Edge Lab',
+      url: 'https://rapidapi.com/jiratthapol/api/netintel-whois-rdap-ip-geolocation-dns-lookup',
+      utmBase:
+        'https://rapidapi.com/jiratthapol/api/netintel-whois-rdap-ip-geolocation-dns-lookup?utm_source=tools.clickmedesign.com&utm_medium=referral',
+      badge: 'WHOIS & DNS API • Free Tier',
+      headline: 'Official RDAP Domain WHOIS, IP Geolocation & Full Parallel DNS',
+      description:
+        'Enrich domains and audit infrastructure programmatically: query RDAP registrar age, DNSSEC, A/AAAA/MX/TXT/CAA records & IP ASN ownership in one call.',
+      ctaLabel: 'Try NetIntel Free on RapidAPI'
+    },
     apify: {
-      name: 'Cloud Automation & Scraper Suite',
+      name: '7 Cloud Scrapers & B2B Enrichers',
       owner: 'Apify Store',
       url: 'https://apify.com/bugkerb',
       utmBase: 'https://apify.com/bugkerb?utm_source=tools.clickmedesign.com&utm_medium=referral',
-      badge: 'Cloud Actors • Pay-per-Use',
+      badge: '7 Cloud Actors • Pay-per-Use',
       headline: 'Turn Manual Data Workflows into Scheduled Cloud Scrapers',
       description:
-        'Need clean structured JSON/CSV feeds from Hacker News, Bluesky, Substack, Podcasts, or Remote Job boards without writing crawlers? Explore ready-to-run Apify Actors.',
-      ctaLabel: 'Browse Actors on Apify Store'
+        'Extract structured JSON/CSV feeds from Shopify stores, Hacker News, Bluesky, Substack, Podcasts, Remote Jobs & Domain Contacts with 7 ready-to-run Apify Actors.',
+      ctaLabel: 'Browse 7 Actors on Apify Store'
     }
   }
 };

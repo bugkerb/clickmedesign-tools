@@ -117,6 +117,8 @@ test('all HTML pages have unique titles/descriptions, valid canonicals, valid JS
       assert.match(html, /data-affiliate-module="true"/, `Missing affiliate module in ${file}`);
       assert.ok(
         html.includes('rapidapi.com/jiratthapol/api/cleanpage-web-to-markdown-metadata-tech-stack') ||
+          html.includes('rapidapi.com/jiratthapol/api/mailcheck-email-disposable-mx-spf-dmarc-validator') ||
+          html.includes('rapidapi.com/jiratthapol/api/netintel-whois-rdap-ip-geolocation-dns-lookup') ||
           html.includes('apify.com/bugkerb'),
         `Missing holding portfolio CTA in ${file}`
       );

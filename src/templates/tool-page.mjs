@@ -1,6 +1,7 @@
 import {
   getAffiliatesForCategory,
   getContextualPortfolioPromo,
+  getSecondaryPortfolioPromo,
   MONETIZATION
 } from '../config/monetization.mjs';
 import { SITE } from '../config/site.mjs';
@@ -24,19 +25,20 @@ function renderAdSlot(tool) {
       </div>`;
   }
 
+  const secondary = getSecondaryPortfolioPromo(tool.promoTarget, tool.slug);
   return `
-    <div class="ad-slot" data-ad-slot="tool-native-sponsor" data-ad-provider="ready">
+    <div class="ad-slot" data-ad-slot="tool-native-sponsor" data-ad-provider="house-api">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <span class="ad-slot-label">EthicalAds / Carbon / AdSense Slot</span>
-        <span class="badge-mono">0 CLS</span>
+        <span class="ad-slot-label">Featured Developer Tooling</span>
+        <span class="badge-mono">${escapeHtml(secondary.badge)}</span>
       </div>
       <div style="margin:10px 0;">
-        <strong style="font-size:0.9rem;display:block;">Automate Web Scraping &amp; Edge APIs</strong>
+        <strong style="font-size:0.9rem;display:block;">${escapeHtml(secondary.name)}</strong>
         <p style="margin:4px 0 0;font-size:0.8rem;color:var(--muted);">
-          Using ${escapeHtml(tool.shortName)} manually? Batch-process live URLs with CleanPage Edge API or Apify Cloud Actors.
+          ${escapeHtml(secondary.description)}
         </p>
       </div>
-      <a class="btn btn-secondary btn-sm" href="${escapeHtml(SITE.portfolio.apify.utmBase)}&utm_campaign=ad_fallback_${escapeHtml(tool.slug)}" target="_blank" rel="noopener noreferrer">Explore Cloud Automation →</a>
+      <a class="btn btn-secondary btn-sm" href="${escapeHtml(secondary.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(secondary.ctaLabel)} →</a>
     </div>`;
 }
 
