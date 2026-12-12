@@ -324,6 +324,88 @@ export const GUIDES = [
         a: 'GA4 แยก Case-sensitive ดังนั้น Facebook กับ facebook จะถูกนับแยกคนละบรรทัด เครื่องมือของเราช่วยแปลงเป็นตัวพิมพ์เล็กให้อัตโนมัติ'
       }
     ]
+  },
+  {
+    slug: 'email-validation-disposable-blocking-spf-dmarc-guide',
+    title: 'Email Validation, Disposable Email Blocking & MX/SPF/DMARC Checklist (2026)',
+    shortTitle: 'Email Validation & SPF/DMARC',
+    category: 'Developer & Data',
+    seoTitle: 'Email Validation Regex vs Edge API, Disposable Blocker & SPF/DMARC Guide | ClickMeDesign Tools',
+    seoDescription:
+      'Why regex alone fails email validation: block 200+ disposable burner domains, catch common domain typos, and audit MX, SPF, DMARC & MTA-STS deliverability.',
+    summary:
+      'Stop fake SaaS signups and bounce-rate penalties by pairing client-side syntax checks with real-time MX, SPF, DMARC, and disposable domain verification.',
+    relatedToolSlugs: ['regex-tester', 'uuid-password-generator', 'jwt-decoder', 'csp-header-generator'],
+    promoTarget: 'mailcheck',
+    sections: [
+      {
+        heading: 'Why Regex Alone Cannot Stop Fake Signups or Bounces',
+        points: [
+          'A JavaScript regex only checks syntax (local@domain.tld) — it accepts dead domains, typos like @gmial.com, and temporary burner inboxes like @mailinator.com.',
+          'High bounce rates (>2%) from unverified signups quickly damage your transactional sender reputation across Resend, Postmark, SES, and Gmail/Yahoo bulk rules.',
+          'Production auth flows combine instant client-side format validation with server/edge checks for MX records, disposable domain lists, and role-account detection.'
+        ]
+      },
+      {
+        heading: 'MX, SPF, DMARC & BIMI Security Audit Checklist',
+        points: [
+          'MX Records: confirm the recipient domain publishes valid mail exchange servers before sending onboarding or password-reset emails.',
+          'SPF (TXT v=spf1): authorize exact sending IP ranges/providers and end with ~all or -all to prevent spoofing.',
+          'DMARC (TXT _dmarc): enforce p=quarantine or p=reject with rua= aggregate reporting; automate grading (A+ to F) and batch checks up to 25 emails/call with MailCheck Edge API.'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: 'Can I check MX, SPF, and DMARC records directly from browser JavaScript?',
+        a: 'Browsers cannot run raw DNS queries due to sandbox and CORS restrictions. Use a fast edge API like MailCheck Edge API (free tier on RapidAPI) to validate syntax, typos, disposable domains, and live MX/SPF/DMARC in sub-50ms.'
+      },
+      {
+        q: 'Should I block free providers like Gmail or only disposable domains?',
+        a: 'For B2C apps, allow Gmail/Outlook and only block disposable burner domains. For B2B SaaS trials, flag free/role addresses (info@, admin@) for manual review or work-email prompts.'
+      }
+    ]
+  },
+  {
+    slug: 'rdap-whois-vs-legacy-whois-dns-audit-guide',
+    title: 'RDAP WHOIS vs Legacy WHOIS & Full DNS Record Audit Guide (2026)',
+    shortTitle: 'RDAP WHOIS & DNS Audit Guide',
+    category: 'Developer & Data',
+    seoTitle: 'RDAP WHOIS vs Legacy WHOIS & Full Parallel DNS Lookup Guide | ClickMeDesign Tools',
+    seoDescription:
+      'Migrate from brittle port-43 WHOIS scraping to official IANA RDAP JSON, inspect domain age & expiry, and audit A, AAAA, CNAME, MX, NS, TXT, CAA & DNSSEC records.',
+    summary:
+      'Legacy port-43 WHOIS is deprecated in favor of structured JSON RDAP. Learn how to audit domain age, registrar status, DNSSEC, and full DNS records cleanly.',
+    relatedToolSlugs: ['csp-header-generator', 'url-slug-parser', 'robots-schema-generator', 'cron-generator'],
+    promoTarget: 'netintel',
+    sections: [
+      {
+        heading: 'Why IANA RDAP Replaced Legacy Port-43 WHOIS',
+        points: [
+          'Legacy WHOIS returns inconsistent plain-text templates per TLD registrar, breaking regex parsers whenever a registry updates formatting.',
+          'Official IANA RDAP (Registration Data Access Protocol) serves standardized HTTPS JSON with registrar names, creation/expiry dates, nameservers, DNSSEC status, and abuse contacts.',
+          'Domain age (domainAgeDays) and daysUntilExpiry are high-signal features for fraud detection, B2B lead enrichment, and SSL/domain renewal monitoring.'
+        ]
+      },
+      {
+        heading: 'Full DNS Infrastructure Audit Checklist',
+        points: [
+          'Core routing: verify A (IPv4), AAAA (IPv6), and CNAME flattening on edge providers like Cloudflare without breaking root apex MX records.',
+          'Security & certificates: inspect CAA records (which restrict which CAs may issue SSL certs for your domain) alongside TXT records (SPF, DKIM, site verifications).',
+          'Query RDAP WHOIS + parallel A/AAAA/CNAME/MX/NS/TXT/CAA/SOA + IP geolocation in one round-trip using NetIntel Edge API.'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: 'Does RDAP work for both domains and IP addresses?',
+        a: 'Yes. Official IANA bootstrap registries route both domain names (registrar/expiry/DNSSEC) and IPv4/IPv6 addresses (CIDR block, ASN, organization, abuse contact) over standardized JSON.'
+      },
+      {
+        q: 'How can I automate domain WHOIS and DNS enrichment in n8n, Claude, or Cursor?',
+        a: 'Call NetIntel Edge API on RapidAPI (free tier available) directly via HTTP Request nodes, or connect all three Edge APIs (CleanPage, MailCheck, NetIntel) through our zero-dependency MCP server.'
+      }
+    ]
   }
 ];
 
