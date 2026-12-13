@@ -406,6 +406,86 @@ export const GUIDES = [
         a: 'Call NetIntel Edge API on RapidAPI (free tier available) directly via HTTP Request nodes, or connect all three Edge APIs (CleanPage, MailCheck, NetIntel) through our zero-dependency MCP server.'
       }
     ]
+  },
+  {
+    slug: 'b2b-lead-enrichment-and-cloud-scraping-guide',
+    title: 'B2B Lead Enrichment & Scheduled Cloud Scraping Guide (JSON to Excel CSV)',
+    shortTitle: 'B2B Scraping & Lead Enrichment',
+    category: 'Developer & Data',
+    seoTitle: 'B2B Lead Enrichment, Shopify Monitoring & Cloud Scraping Guide | ClickMeDesign Tools',
+    seoDescription:
+      'Build zero-maintenance data pipelines for Shopify price tracking, domain contact & tech-stack enrichment, Hacker News, Bluesky, Substack, Podcasts, and Remote Jobs.',
+    summary:
+      'Replace brittle local Puppeteer scripts with scheduled Apify Cloud Actors, then clean, type-check, and convert JSON datasets to UTF-8 Excel CSVs in your browser.',
+    relatedToolSlugs: ['json-csv-converter', 'json-typescript', 'url-slug-parser', 'text-diff-checker'],
+    promoTarget: 'apify',
+    sections: [
+      {
+        heading: '7 Ready-to-Run Cloud Pipelines Without Managing Proxies',
+        points: [
+          'E-Commerce & B2B Intelligence: monitor Shopify product catalogs & price changes or enrich prospect domains with public contact emails, social links, and tech-stack signals.',
+          'Creator & Startup Signals: extract structured feeds from Hacker News Show/Ask/Launch posts, Bluesky social threads, Substack newsletters, Podcast host leads, and Remote Job boards.',
+          'Pay-per-use cloud execution eliminates server upkeep, IP bans, and cron infrastructure while outputting clean JSON, CSV, or webhook payloads to n8n, Make, or Google Sheets.'
+        ]
+      },
+      {
+        heading: 'Post-Processing Scraped Datasets Locally (Zero Uploads)',
+        points: [
+          'Drop exported JSON arrays into our JSON ↔ CSV Converter to generate Excel-ready UTF-8 BOM spreadsheets without sending private lead lists to third-party servers.',
+          'Generate strict TypeScript interfaces and Zod validation schemas from sample API/Actor payloads in one click before wiring them into production code.'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: 'How do I connect Apify Cloud Actors to n8n or Google Sheets?',
+        a: 'Trigger any of our 7 ready-to-run Apify Actors via webhook or the official Apify n8n node, then pass the structured JSON dataset directly into Google Sheets, Airtable, or your CRM.'
+      },
+      {
+        q: 'Why do Thai or accented characters break when opening scraped CSVs in Excel?',
+        a: 'Excel requires a UTF-8 Byte Order Mark (BOM) header to auto-detect Unicode. Our browser-based JSON ↔ CSV tool prepends the UTF-8 BOM automatically.'
+      }
+    ]
+  },
+  {
+    slug: 'mcp-edge-apis-for-claude-cursor-ai-agents',
+    title: 'Connect Web-to-Markdown, Email Security & RDAP WHOIS APIs to Claude & Cursor (MCP)',
+    shortTitle: 'MCP Edge APIs for AI Agents',
+    category: 'SEO & Meta',
+    seoTitle: 'MCP Server for Claude & Cursor: Web-to-Markdown, Email & WHOIS Edge APIs | ClickMeDesign Tools',
+    seoDescription:
+      'Give Claude Desktop, Cursor, and AI agents instant sub-50ms tools for LLM-ready Markdown extraction, disposable email & SPF/DMARC audits, and IANA RDAP WHOIS/DNS lookups.',
+    summary:
+      'Wire CleanPage, MailCheck, and NetIntel Edge APIs into Claude, Cursor, or n8n AI workflows in 10 seconds with zero-proxy edge latency and free RapidAPI tiers.',
+    relatedToolSlugs: ['html-to-markdown', 'robots-schema-generator', 'json-typescript', 'jwt-decoder'],
+    promoTarget: 'cleanpage',
+    sections: [
+      {
+        heading: '3 High-Utility Edge APIs Built for LLM & Agent Tool-Calling',
+        points: [
+          'CleanPage Edge API: fetch any public URL and return noise-free LLM Markdown, heading hierarchy, OpenGraph/JSON-LD metadata, and tech-stack fingerprints without blowing your context window.',
+          'MailCheck Edge API: verify email syntax, catch typos (didYouMean), block 200+ disposable burner domains, and grade MX/SPF/DMARC/BIMI security from A+ to F.',
+          'NetIntel Edge API: query official IANA RDAP domain WHOIS (registrar, domainAgeDays, expiry, DNSSEC), full parallel DNS records, and IP ASN geolocation in one call.'
+        ]
+      },
+      {
+        heading: 'Local Browser Utilities + Edge APIs = Zero Friction',
+        points: [
+          'Use free client-side tools on tools.clickmedesign.com for quick one-off HTML-to-Markdown cleanup, JSON-LD generation, or offline JWT inspection.',
+          'Switch to the Edge APIs on RapidAPI ($0 Free Tier) whenever your AI agent, backend, or n8n workflow needs automated live-URL fetching or DNS/RDAP lookups at scale.'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: 'Do I need a credit card to start testing CleanPage, MailCheck, or NetIntel?',
+        a: 'All three Edge APIs offer a $0 Basic Free Tier on RapidAPI so you can test endpoints in curl, n8n, Claude, or Cursor before upgrading to Pro ($9) or Ultra ($29).'
+      },
+      {
+        q: 'Why convert web pages to Markdown before sending them to an LLM?',
+        a: 'Raw HTML contains navigation menus, scripts, tracking pixels, and nested divs that waste 70–90% of prompt tokens. Clean Markdown cuts token cost and improves extraction accuracy.'
+      }
+    ]
   }
 ];
 
