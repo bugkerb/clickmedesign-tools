@@ -486,6 +486,87 @@ export const GUIDES = [
         a: 'Raw HTML contains navigation menus, scripts, tracking pixels, and nested divs that waste 70–90% of prompt tokens. Clean Markdown cuts token cost and improves extraction accuracy.'
       }
     ]
+  },
+  {
+    slug: 'thai-hosting-domain-cloudflare-pages-guide',
+    title: 'วิธีเลือก Hosting, จดโดเมน .COM และใช้ Cloudflare Pages ฟรี ให้เว็บไทยโหลดไวติด SEO (2026)',
+    shortTitle: 'คู่มือ Hosting, โดเมน & Cloudflare ไทย',
+    category: 'SEO & Meta',
+    seoTitle: 'วิธีเลือก Hosting, จดโดเมน .COM และ Cloudflare Pages ฟรี ให้เว็บเร็ว 100/100 SEO | ClickMeDesign Tools',
+    seoDescription:
+      'เปรียบเทียบ Cloud Hosting, การจดโดเมน .com และ Static Edge Hosting บน Cloudflare Pages ฟรี พร้อมเช็ก DNS/RDAP WHOIS และตั้งค่า Security Headers ให้ติดอันดับ Google',
+    summary:
+      'เลือกโครงสร้างโฮสติ้งและโดเมนให้เหมาะกับโปรเจกต์: เว็บองค์กร/WordPress ใช้ NVMe Hosting ส่วนเว็บเครื่องมือ/Landing Page ใช้ Cloudflare Pages + ตรวจ DNS/WHOIS ก่อนเปิดจริง',
+    relatedToolSlugs: ['csp-header-generator', 'robots-schema-generator', 'og-meta-generator', 'image-compressor'],
+    promoTarget: 'netintel',
+    sections: [
+      {
+        heading: 'เลือกโฮสติ้งและโดเมนแบบไหนให้คุ้มค่าและไม่กระทบ SEO',
+        points: [
+          'Static Site & Web Tools (HTML/CSS/JS, Next.js Static, Astro): Deploy บน Cloudflare Pages ฟรี ได้ Edge CDN ทั่วโลก TTFB < 50ms โดยไม่ต้องเช่าเซิร์ฟเวอร์',
+          'WordPress, WooCommerce & เว็บธุรกิจ: เลือก Cloud/NVMe SSD Hosting อย่าง Hostinger ที่มี LiteSpeed Cache และ SSL ฟรี ช่วยลด TTFB ในไทยและเอเชีย',
+          'การจดโดเมน .com / .dev / .ai: แยกจดกับ Registrar ที่ให้ Whois Privacy ฟรีและจัดการ DNS ง่าย เช่น Namecheap แล้วชี้ Nameserver มาที่ Cloudflare เพื่อเปิด HTTPS + HTTP/3'
+        ]
+      },
+      {
+        heading: 'เช็กลิสต์ DNS, Security Headers และ Sitemap ก่อนเปิดตัวเว็บ',
+        points: [
+          'ตรวจสอบ CNAME / A / MX / TXT และวันหมดอายุโดเมน (RDAP WHOIS) ให้เรียบร้อยก่อนย้าย DNS — เรียกตรวจอัตโนมัติได้ทันทีผ่าน NetIntel Edge API',
+          'สร้างไฟล์ _headers เพิ่ม HSTS, X-Content-Type-Options และ Content-Security-Policy จากเครื่องมือ CSP Generator ของเราเพื่อป้องกัน XSS และ Clickjacking',
+          'บีบอัดรูปปกเป็น WebP และสร้าง robots.txt + sitemap.xml ให้พร้อมยื่น Google Search Console และ IndexNow ตั้งแต่วันแรก'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: 'ใช้ Subdomain แยกสำหรับ Static Tools บน Cloudflare Pages กระทบเว็บหลักบนโฮสติ้งเดิมไหม?',
+        a: 'ไม่กระทบครับ เพียงเพิ่มเฉพาะ CNAME Record ของ Subdomain (เช่น tools.example.com) ชี้ไปที่ Cloudflare Pages โดยไม่ต้องแก้ A Record หรือ MX ของโดเมนหลัก'
+      },
+      {
+        q: 'จะเช็กชื่อเสียงโดเมน DNSSEC และวันหมดอายุของโดเมนเก่าก่อนซื้อหรือย้ายอย่างไร?',
+        a: 'ใช้มาตรฐาน IANA RDAP ผ่าน NetIntel Edge API บน RapidAPI (มีแพ็กเกจฟรี) เพื่อดูอายุโดเมน (domainAgeDays), Registrar, Nameservers และ DNS records ทั้งหมดในครั้งเดียว'
+      }
+    ]
+  },
+  {
+    slug: 'json-to-typescript-zod-schema-validation-guide',
+    title: 'JSON to TypeScript Interfaces & Zod Runtime Schemas: API Integration Guide (2026)',
+    shortTitle: 'JSON to TypeScript & Zod Guide',
+    category: 'Developer & Data',
+    seoTitle: 'Convert JSON to TypeScript Interfaces & Zod Validation Schemas Safely | ClickMeDesign Tools',
+    seoDescription:
+      'Generate strict TypeScript interfaces and runtime Zod schemas from raw API or scraper JSON payloads in your browser, with nested object, union, and CSV export workflows.',
+    summary:
+      'TypeScript types vanish at runtime. Pair inferred TS interfaces with Zod schemas so external APIs, webhooks, and scraped datasets never crash your app silently.',
+    relatedToolSlugs: ['json-typescript', 'json-csv-converter', 'sql-formatter', 'jwt-decoder'],
+    promoTarget: 'apify',
+    sections: [
+      {
+        heading: 'Why Static TypeScript Interfaces Need Runtime Zod Validation',
+        points: [
+          'TypeScript compiles away completely at runtime — a single unexpected null, stringified number, or missing nested key from a third-party API can crash downstream UI rendering.',
+          'Generate both your TypeScript interface and matching Zod schema instantly from a real sample payload inside our 100% offline JSON → TypeScript tool (no sensitive payloads uploaded).',
+          'Inspect exact line/column syntax errors before committing webhook fixtures, OpenAPI mock payloads, or Cloudflare Worker JSON configs.'
+        ]
+      },
+      {
+        heading: 'From Structured API & Scraper Feeds to Production Pipelines',
+        points: [
+          'Validate responses coming from CleanPage (URL-to-Markdown & JSON-LD), MailCheck (email & SPF/DMARC JSON), or NetIntel (RDAP WHOIS JSON) with strict Zod schemas.',
+          'Need clean recurring JSON datasets from Shopify, Hacker News, Bluesky, or B2B domains? Run our 7 ready-to-use Apify Actors and convert results to TS/Zod or Excel CSV locally.'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: 'Does pasting proprietary API responses into the JSON-to-TypeScript tool send data anywhere?',
+        a: 'No. Parsing, syntax error location, TypeScript interface inference, and Zod schema generation execute 100% in your browser RAM with zero server requests.'
+      },
+      {
+        q: 'Can I turn a JSON array from an API or Apify dataset directly into an Excel spreadsheet?',
+        a: 'Yes — open our JSON ↔ CSV Converter to flatten nested keys and download a UTF-8 BOM CSV file that renders Thai and Unicode characters cleanly in Excel.'
+      }
+    ]
   }
 ];
 

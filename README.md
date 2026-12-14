@@ -2,11 +2,11 @@
 
 Fast, 100% client-side web, design, and technical SEO utilities deployed on Cloudflare Pages Free Tier.
 
-## Included Footprint (41 Indexable Pages)
+## Included Footprint (47 Indexable Pages)
 
 - **24 Interactive Browser-Native Tools** (`/tools/<slug>/`)
 - **4 Category Hub Pages** (`/category/seo-meta/`, `/category/design-css/`, `/category/images-media/`, `/category/developer-data/`)
-- **8 Programmatic SEO Guides & Cheat Sheets** (5 English + 3 Thai SEO Guides under `/guides/<slug>/`)
+- **14 Programmatic SEO Guides & Cheat Sheets** (English + Thai SEO & API Guides under `/guides/<slug>/`)
 - **5 Core Hub & Trust Pages** (`/`, `/tools/`, `/guides/`, `/about/`, `/privacy/`) + `/feed.xml` & IndexNow verification
 
 ### SEO & Meta Tools
@@ -43,7 +43,7 @@ Fast, 100% client-side web, design, and technical SEO utilities deployed on Clou
 
 ## Portfolio Synergy & Monetization Config
 
-- Contextual API / cloud automation links to **CleanPage Edge API** (`rapidapi.com/jiratthapol/api/cleanpage-web-to-markdown-metadata-tech-stack`) and **Apify Store** (`apify.com/bugkerb`) live in `src/config/site.mjs`.
+- Contextual API / cloud automation links to **CleanPage Edge API** (`rapidapi.com/jiratthapol/api/cleanpage-web-to-markdown-metadata-tech-stack`), **MailCheck Edge API** (`rapidapi.com/jiratthapol/api/mailcheck-email-disposable-mx-spf-dmarc-validator`), **NetIntel Edge API** (`rapidapi.com/jiratthapol/api/netintel-whois-rdap-ip-geolocation-dns-lookup`), and **7 Apify Cloud Actors** (`apify.com/bugkerb`) live in `src/config/site.mjs`.
 - EthicalAds / Carbon / Google AdSense slot IDs and affiliate partner links are centralized in `src/config/monetization.mjs`.
 - Launch copy and backlink playbook live in `marketing/DISTRIBUTION_PACK.md`.
 
@@ -51,7 +51,7 @@ Fast, 100% client-side web, design, and technical SEO utilities deployed on Clou
 
 ```bash
 npm install
-npm run build      # Generates 41 indexable static pages + feed.xml + IndexNow key into dist/
+npm run build      # Generates 47 indexable static pages + feed.xml + IndexNow key into dist/
 npm test           # Runs build + 24 core unit tests + SEO validation + headless Chrome E2E
 npm run deploy     # Deploys dist/ to Cloudflare Pages (clickmedesign-tools)
 npm run seo:ping   # Submits all sitemap.xml URLs to IndexNow (Bing/Yandex/DuckDuckGo)
