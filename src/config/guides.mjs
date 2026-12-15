@@ -567,6 +567,85 @@ export const GUIDES = [
         a: 'Yes — open our JSON ↔ CSV Converter to flatten nested keys and download a UTF-8 BOM CSV file that renders Thai and Unicode characters cleanly in Excel.'
       }
     ]
+  },
+  {
+    slug: 'http-security-headers-csp-hsts-cloudflare-guide',
+    title: 'HTTP Security Headers & CSP Policy Cheat Sheet for Cloudflare Pages, Nginx & Vercel (2026)',
+    shortTitle: 'HTTP Security Headers & CSP Guide',
+    category: 'Developer & Data',
+    seoTitle: 'HTTP Security Headers, CSP & HSTS Config Guide for Cloudflare Pages & Nginx | ClickMeDesign Tools',
+    seoDescription:
+      'Stop XSS and clickjacking with copyable Content-Security-Policy (CSP), HSTS, X-Frame-Options, and Referrer-Policy configs for Cloudflare _headers, Nginx, and Vercel.',
+    summary:
+      'Harden static sites, SaaS frontends, and Cloudflare Pages deployments in 60 seconds with production-tested CSP directives, HSTS headers, and live DNS/WHOIS verification.',
+    relatedToolSlugs: ['csp-header-generator', 'jwt-decoder', 'robots-schema-generator', 'url-slug-parser'],
+    promoTarget: 'netintel',
+    sections: [
+      {
+        heading: 'Core Security Headers Every Modern Site Should Ship',
+        points: [
+          'Content-Security-Policy (CSP): restrict script-src, style-src, img-src, and frame-ancestors so injected inline scripts or unauthorized third-party iframes cannot execute.',
+          'X-Content-Type-Options: nosniff + X-Frame-Options: SAMEORIGIN + Referrer-Policy: strict-origin-when-cross-origin prevent MIME-sniffing and clickjacking with zero runtime overhead.',
+          'Strict-Transport-Security (HSTS): enforce HTTPS across subdomains with max-age=31536000; includeSubDomains once SSL/TLS is verified across every active CNAME.'
+        ]
+      },
+      {
+        heading: 'Cloudflare Pages _headers vs Nginx & Infrastructure Audits',
+        points: [
+          'Cloudflare Pages reads a plain-text _headers file at the root of your dist/ output, letting you set per-path Cache-Control alongside global security headers.',
+          'Before tightening CSP or HSTS on a multi-subdomain brand, audit all active DNS records (A, AAAA, CNAME, CAA, TXT) and registrar DNSSEC status via NetIntel Edge API.'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: 'Will adding a strict Content-Security-Policy break Google Analytics or EthicalAds?',
+        a: 'Only if their script/connect domains are omitted from script-src and connect-src. Build and customize your exact allowlist in our CSP Header Generator before deploying.'
+      },
+      {
+        q: 'How can I check my domain CAA records and DNSSEC status programmatically?',
+        a: 'Call NetIntel Edge API on RapidAPI (/v1/dns and /v1/domain-intel) to inspect A, AAAA, CNAME, MX, NS, TXT, CAA records and RDAP WHOIS metadata in one call.'
+      }
+    ]
+  },
+  {
+    slug: 'thai-json-csv-sql-developer-workflow-guide',
+    title: 'วิธีแปลง JSON เป็น Excel CSV (ภาษาไทยไม่เพี้ยน), TypeScript และจัดรูปแบบ SQL ออนไลน์ฟรี (2026)',
+    shortTitle: 'คู่มือแปลง JSON/CSV/SQL ไทย',
+    category: 'Developer & Data',
+    seoTitle: 'แปลง JSON เป็น Excel CSV ภาษาไทยไม่เพี้ยน, TypeScript & SQL Formatter ฟรี | ClickMeDesign Tools',
+    seoDescription:
+      'แก้ปัญหาเปิดไฟล์ CSV ภาษาไทยใน Excel แล้วเป็นภาษาต่างดาว พร้อมวิธีแปลง JSON เป็น TypeScript/Zod และจัด Format SQL Query บนเบราว์เซอร์ 100% ไม่อัปโหลดข้อมูล',
+    summary:
+      'รวมเครื่องมือจัดการ Data สำหรับนักพัฒนาและ Data Analyst ไทย: แปลง JSON เป็น Excel CSV ที่รองรับสระไทย 100%, สร้าง TypeScript/Zod และจัดรูปแบบ SQL ในคลิกเดียว',
+    relatedToolSlugs: ['json-csv-converter', 'json-typescript', 'sql-formatter', 'text-diff-checker'],
+    promoTarget: 'apify',
+    sections: [
+      {
+        heading: 'แก้ปัญหาเปิดไฟล์ CSV ภาษาไทยใน Excel แล้วอ่านไม่ออก',
+        points: [
+          'สาเหตุหลักเกิดจากไฟล์ CSV ทั่วไปขาดรหัส UTF-8 BOM (Byte Order Mark) ที่ส่วนหัวไฟล์ ทำให้ Microsoft Excel บน Windows/Mac อ่านภาษาไทยเป็นอักขระต่างดาว',
+          'เครื่องมือ JSON ↔ CSV Converter ของเราเติม UTF-8 BOM ให้อัตโนมัติและ Flatten Nested Object ให้พร้อมเปิดใน Excel หรือนำเข้า Google Sheets ได้ทันทีโดยไม่ต้องส่งไฟล์ลูกค้าขึ้นเซิร์ฟเวอร์'
+        ]
+      },
+      {
+        heading: 'ต่อยอดจากไฟล์ JSON ตัวอย่างสู่ระบบดึงข้อมูลอัตโนมัติ (Apify Cloud Actors)',
+        points: [
+          'วาง JSON จาก API เพื่อตรวจสอบ Syntax และสร้าง TypeScript Interface + Zod Schema ได้ทันทีในหน้า JSON to TypeScript',
+          'หากต้องการดึงข้อมูลจริงจาก Shopify, Hacker News, Bluesky, Substack, Podcasts, Remote Jobs หรือข้อมูล Domain Contact + Tech Stack อัตโนมัติ สามารถใช้งาน 7 Apify Actors พร้อมรันบนคลาวด์ได้ทันที'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: 'ข้อมูล JSON หรือ SQL ที่วางในเครื่องมือถูกส่งไปเก็บที่เซิร์ฟเวอร์หรือไม่?',
+        a: 'ไม่ครับ โค้ดทั้งหมดทำงานใน JavaScript ภายในเบราว์เซอร์ของคุณ 100% เหมาะกับการจัดการ Payload ภายในองค์กรและข้อมูลลูกค้า'
+      },
+      {
+        q: 'สามารถนำข้อมูลจาก Apify Actors มาแปลงเป็น Excel CSV ภาษาไทยด้วยเครื่องมือนี้ได้ไหม?',
+        a: 'ได้ทันทีครับ เพียง Export ผลลัพธ์จาก Apify เป็น JSON แล้วนำมาวางในหน้า JSON ↔ CSV Converter เพื่อดาวน์โหลดเป็นไฟล์ .csv แบบ UTF-8 BOM ที่เปิดใน Excel ได้สมบูรณ์'
+      }
+    ]
   }
 ];
 

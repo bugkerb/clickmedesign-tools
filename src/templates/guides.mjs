@@ -168,6 +168,10 @@ export function renderGuidePage(guide) {
   const relatedTools = guide.relatedToolSlugs.map((s) => getToolBySlug(s)).filter(Boolean);
   const promo = getContextualPortfolioPromo(guide.promoTarget, `guide_${guide.slug}`);
   const affiliates = getAffiliatesForCategory(guide.category);
+  const relatedGuides = [
+    ...GUIDES.filter((g) => g.slug !== guide.slug && g.category === guide.category),
+    ...GUIDES.filter((g) => g.slug !== guide.slug && g.category !== guide.category)
+  ].slice(0, 4);
 
   const jsonLdBlocks = [
     {
@@ -285,6 +289,21 @@ export function renderGuidePage(guide) {
               <summary>${escapeHtml(f.q)}</summary>
               <p>${escapeHtml(f.a)}</p>
             </details>`
+            )
+            .join('')}
+        </div>
+      </div>
+
+      <div class="seo-box">
+        <h2>Related SEO &amp; Engineering Guides</h2>
+        <div class="related-grid">
+          ${relatedGuides
+            .map(
+              (rg) => `
+            <a class="related-card" href="/guides/${rg.slug}/">
+              <strong>${escapeHtml(rg.shortTitle)}</strong>
+              <span>${escapeHtml(rg.summary)}</span>
+            </a>`
             )
             .join('')}
         </div>
