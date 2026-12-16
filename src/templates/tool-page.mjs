@@ -1,3 +1,4 @@
+import { GUIDES } from '../config/guides.mjs';
 import {
   getAffiliatesForCategory,
   getContextualPortfolioPromo,
@@ -49,6 +50,9 @@ export function renderToolPage(tool) {
   const promo = getContextualPortfolioPromo(tool.promoTarget, tool.slug);
   const affiliates = getAffiliatesForCategory(tool.category);
   const related = getRelatedTools(tool);
+  const matchingGuides = GUIDES.filter(
+    (g) => Array.isArray(g.relatedToolSlugs) && g.relatedToolSlugs.includes(tool.slug)
+  ).slice(0, 4);
 
   const jsonLdBlocks = [
     {
@@ -207,6 +211,25 @@ export function renderToolPage(tool) {
               .join('')}
           </div>
         </div>
+
+        ${
+          matchingGuides.length
+            ? `<div class="seo-box">
+                <h2>Helpful Guides &amp; Playbooks</h2>
+                <div class="related-grid">
+                  ${matchingGuides
+                    .map(
+                      (g) => `
+                    <a class="related-card" href="/guides/${g.slug}/">
+                      <strong>${escapeHtml(g.shortTitle)}</strong>
+                      <span>${escapeHtml(g.summary)}</span>
+                    </a>`
+                    )
+                    .join('')}
+                </div>
+              </div>`
+            : ''
+        }
       </section>
     </div>
   `;

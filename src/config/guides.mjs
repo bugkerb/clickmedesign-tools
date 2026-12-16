@@ -646,6 +646,85 @@ export const GUIDES = [
         a: 'ได้ทันทีครับ เพียง Export ผลลัพธ์จาก Apify เป็น JSON แล้วนำมาวางในหน้า JSON ↔ CSV Converter เพื่อดาวน์โหลดเป็นไฟล์ .csv แบบ UTF-8 BOM ที่เปิดใน Excel ได้สมบูรณ์'
       }
     ]
+  },
+  {
+    slug: 'jwt-decoding-and-api-security-debugging-guide',
+    title: 'Offline JWT Decoding, Base64url UTF-8 & API Auth Security Checklist (2026)',
+    shortTitle: 'JWT Decoding & Auth Security',
+    category: 'Developer & Data',
+    seoTitle: 'Decode JWT Tokens Offline Safely & API Auth Security Checklist | ClickMeDesign Tools',
+    seoDescription:
+      'Never paste live bearer tokens into server-logged debuggers. Inspect JWT headers, exp/iat timestamps, Base64url UTF-8 claims, and harden signup auth endpoints.',
+    summary:
+      'Debug JSON Web Tokens 100% locally in browser memory, validate exp/nbf Unix timestamps, and protect auth signups against disposable emails and spoofing.',
+    relatedToolSlugs: ['jwt-decoder', 'timestamp-converter', 'uuid-password-generator', 'csp-header-generator'],
+    promoTarget: 'mailcheck',
+    sections: [
+      {
+        heading: 'Why Sensitive JWT Bearer Tokens Must Be Decoded Locally',
+        points: [
+          'Standard JWT payloads are Base64url-encoded JSON — anyone with access to server logs on a cloud JWT debugger can read active user claims, tenant IDs, and roles.',
+          'Our JWT Decoder parses header, payload, UTF-8 text, and exp/iat/nbf Unix epochs strictly inside browser RAM with zero outbound network requests.',
+          'Always verify alg against an explicit allowlist on your backend (never trust alg: none) and pair session tokens with strict CSP and HttpOnly Secure cookies.'
+        ]
+      },
+      {
+        heading: 'Hardening Auth & SaaS Signup Flows End-to-End',
+        points: [
+          'Generate cryptographically random API keys and RFC 9562 UUID v7 database identifiers locally using window.crypto.getRandomValues().',
+          'Before issuing onboarding JWTs or magic links, screen signup emails against disposable burner domains, typos, and MX/SPF/DMARC validity with MailCheck Edge API.'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: 'Does decoding a JWT verify its cryptographic signature?',
+        a: 'No — decoding Base64url reveals header and payload claims for debugging. Signature verification requires your HMAC secret or JWKS public key on your trusted backend or edge middleware.'
+      },
+      {
+        q: 'How do I prevent fake accounts from abusing free API keys or JWT trial credits?',
+        a: 'Validate every signup email with MailCheck Edge API on RapidAPI ($0 free tier) to block 200+ temporary email providers, catch common domain typos, and verify live MX records in <50ms.'
+      }
+    ]
+  },
+  {
+    slug: 'thai-wcag-color-css-clamp-responsive-design-guide',
+    title: 'คู่มือเช็กสี WCAG Contrast, ทำ Glassmorphism และคำนวณ PX เป็น REM / CSS Clamp (2026)',
+    shortTitle: 'คู่มือสี WCAG & CSS Responsive ไทย',
+    category: 'Design & CSS',
+    seoTitle: 'เช็กสี WCAG Contrast, CSS Glassmorphism และแปลง PX เป็น REM / Clamp ฟรี | ClickMeDesign Tools',
+    seoDescription:
+      'เทคนิคออกแบบ UI ให้ตัวอักษรอ่านง่ายผ่านมาตรฐาน WCAG AA (4.5:1), สร้างเฉดสี Tailwind 50–950, ทำกระจก Glassmorphism และคำนวณ CSS clamp() แบบ Responsive ไม่ต้องใช้ Media Query',
+    summary:
+      'ยกระดับงานออกแบบ UI/Frontend: เช็กค่าความคมชัดสี WCAG, แปลง PX เป็น REM/Tailwind และสร้าง Fluid Typography ด้วย CSS clamp() บนเบราว์เซอร์ฟรี',
+    relatedToolSlugs: ['wcag-color-contrast', 'css-generator', 'px-rem-tailwind-converter', 'aspect-ratio-calculator'],
+    promoTarget: 'cleanpage',
+    sections: [
+      {
+        heading: 'มาตรฐานสี WCAG 2.1 และการปรับสีปุ่ม CTA ให้เพิ่ม Conversion',
+        points: [
+          'ข้อความปกติต้องมีอัตรา Contrast อย่างน้อย 4.5:1 (AA) และ 7.0:1 (AAA) ส่วนหัวข้อใหญ่ >= 18pt หรือเส้นขอบปุ่มต้องได้อย่างน้อย 3.0:1',
+          'ใช้ปุ่ม Auto-Fix ในเครื่องมือ WCAG Contrast ของเราเพื่อปรับความสว่าง/มืดของสีแบรนด์โดยคงโทนสีเดิม และสร้างชุดสี Tailwind 50–950 พร้อมใช้งานในคลิกเดียว'
+        ]
+      },
+      {
+        heading: 'Responsive Spacing ด้วย PX/REM และ Fluid CSS clamp()',
+        points: [
+          'ใช้หน่วย rem (อิง root 16px) แทน px สำหรับขนาดฟอนต์และระยะห่าง เพื่อให้รองรับการซูมหน้าจอและการตั้งค่าขนาดอักษรของมือถือผู้ใช้',
+          'สร้างสูตร clamp(min, preferred, max) เพื่อปรับขนาดหัวข้อ H1 ระหว่างจอมือถือ 375px และจอเดสก์ท็อป 1280px อย่างลื่นไหลโดยไม่ต้องเขียน Media Query ซ้ำซ้อน'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: 'ทำไมสีขาวบนปุ่มสีเขียวมรกต (#10b981) ถึงไม่ผ่าน WCAG AA?',
+        a: 'เพราะสี #10b981 มีความสว่างสูง เมื่อวางตัวอักษรสีขาวจะได้ Contrast ประมาณ 2.5:1 ซึ่งต่ำกว่าเกณฑ์ 4.5:1 แนะนำให้ใช้ตัวอักษรเข้ม (#032217) หรือปรับสีพื้นหลังเป็น #047857'
+      },
+      {
+        q: 'สามารถวิเคราะห์ Tech Stack และสี/โครงสร้างเว็บคู่แข่งแบบอัตโนมัติได้ไหม?',
+        a: 'ได้ครับ ใช้ CleanPage Edge API บน RapidAPI (มี Free Tier) เพื่อดึง Metadata, โครงสร้างหัวข้อ และ Tech Stack ของหน้าเว็บใดก็ได้ในไม่กี่มิลลิวินาที'
+      }
+    ]
   }
 ];
 
