@@ -132,7 +132,9 @@ export function renderLayout({
         <a href="/about/">About</a>
         <a href="/privacy/">Privacy</a>
         <a href="/sitemap.xml">Sitemap</a>
-        <a href="${escapeHtml(SITE.portfolio.cleanpage.utmBase)}&utm_campaign=footer" target="_blank" rel="noopener noreferrer">CleanPage Edge API</a>
+        <a href="${escapeHtml(SITE.portfolio.cleanpage.utmBase)}&utm_campaign=footer" target="_blank" rel="noopener noreferrer">CleanPage API</a>
+        <a href="${escapeHtml(SITE.portfolio.mailcheck.utmBase)}&utm_campaign=footer" target="_blank" rel="noopener noreferrer">MailCheck API</a>
+        <a href="${escapeHtml(SITE.portfolio.netintel.utmBase)}&utm_campaign=footer" target="_blank" rel="noopener noreferrer">NetIntel API</a>
         <a href="${escapeHtml(SITE.portfolio.apify.utmBase)}&utm_campaign=footer" target="_blank" rel="noopener noreferrer">Apify Actors</a>
       </div>
     </div>

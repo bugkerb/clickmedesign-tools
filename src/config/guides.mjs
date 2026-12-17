@@ -725,6 +725,86 @@ export const GUIDES = [
         a: 'ได้ครับ ใช้ CleanPage Edge API บน RapidAPI (มี Free Tier) เพื่อดึง Metadata, โครงสร้างหัวข้อ และ Tech Stack ของหน้าเว็บใดก็ได้ในไม่กี่มิลลิวินาที'
       }
     ]
+  },
+  {
+    slug: 'cloudflare-cron-triggers-and-utc-timestamp-guide',
+    title: 'Cloudflare Workers Cron Triggers & Unix Epoch Timestamp Cheat Sheet (2026)',
+    shortTitle: 'Cloudflare Cron & Timestamp Guide',
+    category: 'Developer & Data',
+    seoTitle: 'Cloudflare Workers Cron Syntax, Next Runs & Unix Epoch Timestamp Guide | ClickMeDesign Tools',
+    seoDescription:
+      'Write bug-free 5-field cron schedules for Cloudflare Workers, Linux crontab, and GitHub Actions in UTC, and convert 10-digit vs 13-digit Unix timestamps cleanly.',
+    summary:
+      'Avoid timezone off-by-one bugs in scheduled jobs: validate 5-field UTC cron expressions, inspect the next 5 execution timestamps, and convert seconds vs milliseconds.',
+    relatedToolSlugs: ['cron-generator', 'timestamp-converter', 'uuid-password-generator', 'json-typescript'],
+    promoTarget: 'netintel',
+    sections: [
+      {
+        heading: 'Cloudflare Workers & GitHub Actions Cron Rules (UTC Only)',
+        points: [
+          'Both Cloudflare Workers Cron Triggers and GitHub Actions scheduled workflows always evaluate 5-field expressions in UTC—for Bangkok (UTC+7), 10:00 AM ICT equals 03:00 UTC (0 3 * * *).',
+          'Standard 5-field order is: minute (0-59), hour (0-23), day-of-month (1-31), month (1-12), weekday (0-6, Sunday=0). Preview the next 5 UTC runs in our Cron Generator before deploying.',
+          'Avoid */1 * * * * unless strictly necessary; batch daily SEO/monitoring checks into staggered hourly or daily windows to reduce worker invocations and quota burn.'
+        ]
+      },
+      {
+        heading: 'Unix Epoch Seconds (10-digit) vs Milliseconds (13-digit)',
+        points: [
+          'JWT exp/iat claims and SQL UNIX_TIMESTAMP() use 10-digit seconds (~1797390000 in late 2026), while JavaScript Date.now() uses 13-digit milliseconds.',
+          'Convert between Unix timestamps, ISO-8601 UTC strings, and Asia/Bangkok local time instantly inside our offline Timestamp Converter, or schedule automated RDAP/DNS uptime monitoring with NetIntel Edge API.'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: 'Why did my Cloudflare Cron Trigger run 7 hours late in Thailand?',
+        a: 'Cloudflare Cron Triggers always run in Coordinated Universal Time (UTC), not local ICT (+07:00). Subtract 7 hours from your desired Bangkok hour when writing the cron expression.'
+      },
+      {
+        q: 'How can scheduled cron jobs monitor domain expiry or DNS drift automatically?',
+        a: 'Pair a daily Cloudflare Worker or n8n cron with NetIntel Edge API (/v1/domain-intel) to track daysUntilExpiry, registrar changes, and DNS records in structured JSON.'
+      }
+    ]
+  },
+  {
+    slug: 'thai-email-validation-whois-dns-api-guide',
+    title: 'วิธีเช็กอีเมลปลอม (Disposable Email), ตรวจ MX/SPF/DMARC และดู RDAP WHOIS อัตโนมัติ (2026)',
+    shortTitle: 'คู่มือเช็กอีเมล & RDAP WHOIS API ไทย',
+    category: 'Developer & Data',
+    seoTitle: 'วิธีบล็อกอีเมลปลอม ตรวจ MX/SPF/DMARC และเช็กโดเมน RDAP WHOIS ผ่าน Edge API | ClickMeDesign Tools',
+    seoDescription:
+      'ป้องกันสแปมสมัครสมาชิกและอีเมลเด้ง (Bounce) ด้วยการกรองโดเมนชั่วคราว 200+ รายชื่อ ตรวจค่า MX/SPF/DMARC และดึงข้อมูล RDAP WHOIS + DNS ครบทุก Record ในเสี้ยววินาที',
+    summary:
+      'รวมวิธีป้องกันบัญชีปลอมในระบบ SaaS/E-commerce และตรวจสอบความน่าเชื่อถือโดเมนคู่ค้าผ่าน MailCheck และ NetIntel Edge API บน RapidAPI (เริ่มต้นฟรี)',
+    relatedToolSlugs: ['regex-tester', 'csp-header-generator', 'url-slug-parser', 'jwt-decoder'],
+    promoTarget: 'mailcheck',
+    sections: [
+      {
+        heading: 'ทำไมการเช็ก Email ด้วย Regex อย่างเดียวถึงเอาไม่อยู่',
+        points: [
+          'Regex ตรวจได้แค่รูปแบบตัวอักษร (@ และ .) แต่ไม่สามารถรู้ได้ว่าโดเมนนั้นเป็นอีเมลใช้แล้วทิ้ง (เช่น Mailinator), พิมพ์ผิดจาก @gmail.com เป็น @gmial.com หรือไม่มี MX Record รับเมลจริง',
+          'การส่งอีเมลไปยังที่อยู่ปลอมทำให้ Bounce Rate พุ่งเกินเกณฑ์และเสี่ยงทำให้โดเมนส่งเมลหลักของบริษัทติด Blacklist',
+          'เชื่อมต่อ MailCheck Edge API (RapidAPI $0 Free Tier) เพื่อตรวจ Syntax, คำแนะนำคำผิด (didYouMean), รายชื่อ Disposable 200+ โดเมน และเกรดความปลอดภัย MX/SPF/DMARC ได้ใน <50ms'
+        ]
+      },
+      {
+        heading: 'เช็กอายุโดเมน, Registrar และ DNS ครบทุก Record ผ่าน NetIntel RDAP API',
+        points: [
+          'ก่อนอนุมัติพาร์ทเนอร์ B2B หรือย้ายระบบ DNS ให้ตรวจอายุโดเมน (domainAgeDays), วันหมดอายุ และ DNSSEC ผ่านโปรโตคอล IANA RDAP ที่ให้ JSON มาตรฐานแทน WHOIS ข้อความดิบแบบเดิม',
+          'เรียกใช้งานได้ทั้งใน n8n, Node.js, Python หรือเชื่อมเข้า Claude/Cursor ผ่าน Edge Intel MCP Server ได้ใน 10 วินาที'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: 'สามารถทดลองใช้ MailCheck และ NetIntel Edge API ฟรีได้ไหม?',
+        a: 'ได้ครับ ทั้ง CleanPage, MailCheck และ NetIntel มีแพ็กเกจ $0 Basic Free Tier บน RapidAPI ให้ทดสอบผ่าน curl, n8n หรือโค้ดจริงได้ทันทีก่อนอัปเกรดเป็น Pro ($9/เดือน)'
+      },
+      {
+        q: 'มีวิธีเรียก API ทั้ง 3 ตัวจากใน Claude Desktop หรือ Cursor โดยตรงไหม?',
+        a: 'มีครับ สามารถติดตั้ง MCP Server (github:bugkerb/edge-intel-mcp) แล้วใส่ RAPIDAPI_KEY เพื่อสั่งให้ AI Agent ดึง Markdown, ตรวจอีเมล และเช็ก WHOIS/DNS ได้อัตโนมัติ'
+      }
+    ]
   }
 ];
 

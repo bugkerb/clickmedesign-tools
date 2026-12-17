@@ -127,8 +127,8 @@ export function renderGuidesIndexPage() {
           <span aria-hidden="true">/</span>
           <span style="color:var(--text);font-weight:600;">Guides &amp; Cheat Sheets</span>
         </nav>
-        <h1>Technical SEO, Design &amp; Developer Cheat Sheets</h1>
-        <p class="tool-subtitle">Actionable engineering playbooks paired directly with free browser utilities.</p>
+        <h1>Technical SEO, Design &amp; Developer Cheat Sheets (${GUIDES.length} Guides)</h1>
+        <p class="tool-subtitle">Actionable engineering playbooks paired directly with free browser utilities &amp; edge APIs.</p>
       </div>
     </div>
     <section class="wrap">
@@ -147,6 +147,44 @@ export function renderGuidesIndexPage() {
             <span class="tool-card-cta">Read Guide →</span>
           </a>`
         ).join('\n')}
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:26px;">
+        <div class="synergy-banner" style="margin-top:0;">
+          <div>
+            <span class="badge-mono">${escapeHtml(SITE.portfolio.cleanpage.badge)}</span>
+            <h3>${escapeHtml(SITE.portfolio.cleanpage.name)}</h3>
+            <p>${escapeHtml(SITE.portfolio.cleanpage.description)}</p>
+          </div>
+          <a class="btn btn-primary" href="${escapeHtml(SITE.portfolio.cleanpage.utmBase)}&utm_campaign=guides_index" target="_blank" rel="noopener noreferrer">${escapeHtml(SITE.portfolio.cleanpage.ctaLabel)}</a>
+        </div>
+
+        <div class="synergy-banner" style="margin-top:0;">
+          <div>
+            <span class="badge-mono">${escapeHtml(SITE.portfolio.mailcheck.badge)}</span>
+            <h3>${escapeHtml(SITE.portfolio.mailcheck.name)}</h3>
+            <p>${escapeHtml(SITE.portfolio.mailcheck.description)}</p>
+          </div>
+          <a class="btn btn-primary" href="${escapeHtml(SITE.portfolio.mailcheck.utmBase)}&utm_campaign=guides_index" target="_blank" rel="noopener noreferrer">${escapeHtml(SITE.portfolio.mailcheck.ctaLabel)}</a>
+        </div>
+
+        <div class="synergy-banner" style="margin-top:0;">
+          <div>
+            <span class="badge-mono">${escapeHtml(SITE.portfolio.netintel.badge)}</span>
+            <h3>${escapeHtml(SITE.portfolio.netintel.name)}</h3>
+            <p>${escapeHtml(SITE.portfolio.netintel.description)}</p>
+          </div>
+          <a class="btn btn-primary" href="${escapeHtml(SITE.portfolio.netintel.utmBase)}&utm_campaign=guides_index" target="_blank" rel="noopener noreferrer">${escapeHtml(SITE.portfolio.netintel.ctaLabel)}</a>
+        </div>
+
+        <div class="synergy-banner" style="margin-top:0;">
+          <div>
+            <span class="badge-mono">${escapeHtml(SITE.portfolio.apify.badge)}</span>
+            <h3>${escapeHtml(SITE.portfolio.apify.name)}</h3>
+            <p>${escapeHtml(SITE.portfolio.apify.description)}</p>
+          </div>
+          <a class="btn btn-blue" href="${escapeHtml(SITE.portfolio.apify.utmBase)}&utm_campaign=guides_index" target="_blank" rel="noopener noreferrer">${escapeHtml(SITE.portfolio.apify.ctaLabel)}</a>
+        </div>
       </div>
     </section>
   `;
