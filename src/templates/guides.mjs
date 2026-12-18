@@ -129,13 +129,25 @@ export function renderGuidesIndexPage() {
         </nav>
         <h1>Technical SEO, Design &amp; Developer Cheat Sheets (${GUIDES.length} Guides)</h1>
         <p class="tool-subtitle">Actionable engineering playbooks paired directly with free browser utilities &amp; edge APIs.</p>
+
+        <div class="hub-search-wrap" style="margin-top:16px;">
+          <span class="hub-search-icon" aria-hidden="true">⌕</span>
+          <input id="hub-search" class="hub-search" type="search" placeholder="Filter ${GUIDES.length} guides (e.g. WHOIS, WCAG, WebP, Thai, JWT, MCP)..." aria-label="Search guides" />
+        </div>
+
+        <div class="filter-tabs" role="tablist" aria-label="Guide categories" style="margin-top:12px;">
+          ${TOOL_CATEGORIES.map(
+            (cat, idx) =>
+              `<button type="button" class="filter-tab ${idx === 0 ? 'active' : ''}" data-cat-filter="${escapeHtml(cat.id)}">${escapeHtml(cat.label)}</button>`
+          ).join('\n          ')}
+        </div>
       </div>
     </div>
     <section class="wrap">
       <div class="tools-grid">
         ${GUIDES.map(
           (g) => `
-          <a class="tool-card" href="/guides/${g.slug}/">
+          <a class="tool-card" href="/guides/${g.slug}/" data-tool-card data-cat="${escapeHtml(g.category)}" data-search="${escapeHtml(`${g.title} ${g.shortTitle} ${g.category} ${g.summary} ${g.slug}`)}">
             <div>
               <div class="tool-card-top">
                 <span class="cat-pill">${escapeHtml(g.category)}</span>
@@ -147,6 +159,9 @@ export function renderGuidesIndexPage() {
             <span class="tool-card-cta">Read Guide →</span>
           </a>`
         ).join('\n')}
+      </div>
+      <div id="hub-empty" style="display:none;text-align:center;padding:36px;border:1px dashed var(--border);border-radius:12px;color:var(--muted);">
+        No matching guide found. Try clearing your search filter.
       </div>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:26px;">

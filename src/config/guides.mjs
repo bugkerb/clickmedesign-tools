@@ -805,6 +805,85 @@ export const GUIDES = [
         a: 'มีครับ สามารถติดตั้ง MCP Server (github:bugkerb/edge-intel-mcp) แล้วใส่ RAPIDAPI_KEY เพื่อสั่งให้ AI Agent ดึง Markdown, ตรวจอีเมล และเช็ก WHOIS/DNS ได้อัตโนมัติ'
       }
     ]
+  },
+  {
+    slug: 'tinypng-and-realfavicongenerator-privacy-alternative',
+    title: 'Zero-Upload Alternative to TinyPNG, RealFaviconGenerator & SVGOMG (2026)',
+    shortTitle: 'TinyPNG & Favicon Zero-Upload Alt',
+    category: 'Images & Media',
+    seoTitle: 'Zero-Upload Alternative to TinyPNG, RealFaviconGenerator & SVGOMG | ClickMeDesign Tools',
+    seoDescription:
+      'Compress PNG/JPEG to WebP with batch ZIP, build real multi-size .ico favicons, and optimize SVG markup into React JSX 100% locally in your browser without file uploads.',
+    summary:
+      'Keep unreleased UI mocks, client logos, and product photos off third-party compression queues with instant client-side WebP, .ico, and SVG optimization.',
+    relatedToolSlugs: ['image-compressor', 'favicon-generator', 'svg-optimizer', 'aspect-ratio-calculator'],
+    promoTarget: 'cleanpage',
+    sections: [
+      {
+        heading: 'Why Privacy-First Teams Switch to Client-Side Media Tools',
+        points: [
+          'Server-side compressors require uploading confidential client assets and strip away control when batch quotas hit daily paywalls.',
+          'Our HTML5 Canvas Image Compressor converts PNG/JPEG to WebP locally, strips camera EXIF/GPS metadata automatically, and packs a zero-dependency ZIP archive right in RAM.',
+          'Our Favicon Maker packs genuine multi-resolution binary favicon.ico (16x16, 32x32, 48x48) plus 180px Apple Touch & 512px PWA PNGs without round-tripping servers.'
+        ]
+      },
+      {
+        heading: 'Shipping Fast Static Sites Without Image Bottlenecks',
+        points: [
+          'Minify SVG icons from Figma/Illustrator into inline CSS Data-URIs or clean React JSX components in one click.',
+          'After deploying optimized assets to Cloudflare Pages or Hostinger, verify live OpenGraph image rendering and metadata across URLs using CleanPage Edge API.'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: 'Is there a 20-image cap or file-size upload limit like server compressors?',
+        a: 'No server limits or watermarks apply—images never leave your browser, so batch processing runs as fast as your device CPU/GPU.'
+      },
+      {
+        q: 'Does the Favicon Generator produce a real .ico binary or just a renamed PNG?',
+        a: 'It constructs a genuine binary ICONDIR header containing 16x16, 32x32, and 48x48 PNG frames inside favicon.ico alongside site.webmanifest and HTML <link> tags.'
+      }
+    ]
+  },
+  {
+    slug: 'thai-qr-code-svg-free-no-expiry-line-oa-business',
+    title: 'วิธีสร้าง QR Code ฟรี ไม่มีวันหมดอายุ (SVG/PNG) สำหรับร้านค้า, LINE OA และ GA4 UTM (2026)',
+    shortTitle: 'สร้าง QR Code ฟรี ไม่มีวันหมดอายุ',
+    category: 'SEO & Meta',
+    seoTitle: 'สร้าง QR Code ฟรี ไม่มีวันหมดอายุ ไฟล์ SVG/PNG คมชัด สำหรับ LINE OA & GA4 | ClickMeDesign Tools',
+    seoDescription:
+      'วิธีสร้าง QR Code แบบ Static Direct Encode ที่ไม่มีวันหมดอายุและไม่ติดโฆษณาคั่น พร้อมติดแท็ก UTM วัดยอดขายใน GA4 และส่งออกเป็นไฟล์ SVG/PNG ความละเอียดสูงสำหรับงานพิมพ์',
+    summary:
+      'หมดปัญหา QR Code หมดอายุหรือโดนบังคับจ่ายรายเดือน: สร้าง Static QR Code คมชัดระดับ Vector SVG พร้อมแท็ก UTM สำหรับป้ายหน้าร้านและ LINE OA ฟรี 100%',
+    relatedToolSlugs: ['qr-utm-builder', 'url-slug-parser', 'og-meta-generator', 'aspect-ratio-calculator'],
+    promoTarget: 'apify',
+    sections: [
+      {
+        heading: 'ทำไมเว็บสร้าง QR Code ฟรีหลายเจ้าถึงใช้ไปแล้ว "ลิงก์หมดอายุ"',
+        points: [
+          'เว็บที่ให้ "Dynamic QR Code" มักจะย่อลิงก์ผ่านโดเมนกลางของเขา เมื่อครบ 14 วันหรือเกินโควตาสแกน ลิงก์หน้าร้านหรือเมนูอาหารของคุณจะถูกปิดจนกว่าจะจ่ายเงินรายเดือน',
+          'เครื่องมือ QR & UTM Builder ของเราเข้ารหัส URL ปลายทางลงในภาพ QR โดยตรง (ISO/IEC 18004) จึงไม่มีวันหมดอายุ ไม่มีตัวกลางคอยดักข้อมูล และสแกนติดไวกว่าเดิม'
+        ]
+      },
+      {
+        heading: 'เคล็ดลับติด UTM สำหรับหน้าร้าน LINE OA และงานพิมพ์ขนาดใหญ่',
+        points: [
+          'ติดแท็ก utm_source=standee, utm_medium=offline, utm_campaign=promo_2026 ก่อนสร้าง QR เพื่อแยกยอดเข้าเว็บจากป้ายหน้าร้านใน Google Analytics 4 ได้แม่นยำ',
+          'ดาวน์โหลดเป็นไฟล์ .SVG สำหรับส่งโรงพิมพ์ป้ายไวนิลหรือสติกเกอร์ (ขยายใหญ่แค่ไหนก็ไม่แตก) หรือ .PNG สำหรับโพสต์ลง Facebook/LINE OA'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: 'QR Code ที่สร้างจากที่นี่จะหมดอายุไหมถ้าเปิดใช้งานไปหลายปี?',
+        a: 'ไม่มีวันหมดอายุตราบใดที่ URL เว็บไซต์ปลายทางของคุณยังออนไลน์อยู่ เพราะข้อมูลถูกฝังในรูปแบบ Static QR Code โดยตรง ไม่ผ่านเซิร์ฟเวอร์ย่อลิงก์ใดๆ'
+      },
+      {
+        q: 'หากต้องการดึงข้อมูลคู่แข่งหรือติดตามราคาสินค้า Shopify/E-commerce อัตโนมัติทำอย่างไร?',
+        a: 'สามารถใช้งาน 7 Apify Cloud Actors ของเราสำหรับดึงข้อมูล Shopify, Domain Contacts และแหล่งข่าวเทคอัตโนมัติ แล้วนำผลลัพธ์ JSON มาแปลงเป็น Excel CSV ในเว็บนี้ได้ทันที'
+      }
+    ]
   }
 ];
 
