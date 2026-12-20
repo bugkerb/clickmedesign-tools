@@ -160,6 +160,23 @@ export function renderHomePage() {
           <a class="btn btn-blue" href="${escapeHtml(SITE.portfolio.apify.utmBase)}&utm_campaign=home_synergy" target="_blank" rel="noopener noreferrer">${escapeHtml(SITE.portfolio.apify.ctaLabel)}</a>
         </div>
       </div>
+      <div class="seo-box" style="margin-top:22px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <h2 style="margin:0;">Offline Privacy Finance &amp; Seller Tools (0 Bytes Uploaded)</h2>
+          <span class="badge-mono">100% Client-Side</span>
+        </div>
+        <div class="related-grid">
+          ${SITE.privacyFinanceTools
+            .map(
+              (item) => `
+            <a class="related-card" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
+              <strong>${escapeHtml(item.name)} ↗</strong>
+              <span>${escapeHtml(item.description)}</span>
+            </a>`
+            )
+            .join('')}
+        </div>
+      </div>
     </section>
 
     <section class="wrap" style="margin-top:26px;">

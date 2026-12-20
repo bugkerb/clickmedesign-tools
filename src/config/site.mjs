@@ -60,5 +60,22 @@ export const SITE = {
         'Extract structured JSON/CSV feeds from Shopify stores, Hacker News, Bluesky, Substack, Podcasts, Remote Jobs & Domain Contacts with 7 ready-to-run Apify Actors.',
       ctaLabel: 'Browse 7 Actors on Apify Store'
     }
-  }
+  },
+  privacyFinanceTools: [
+    {
+      name: 'Local Bank Statement Converter',
+      url: 'https://local-bank-statement.pages.dev/',
+      description: 'Offline PDF Bank Statement to CSV / Excel / QBO Converter'
+    },
+    {
+      name: 'Thai E-Com Fee & Tax Reconciler',
+      url: 'https://thai-ecom-reconciler.pages.dev/',
+      description: 'Shopee, Lazada & TikTok Shop Fee / WHT / VAT Reconciler (TH/EN)'
+    },
+    {
+      name: 'Local Batch Invoice Renamer',
+      url: 'https://local-invoice-renamer.pages.dev/',
+      description: 'Offline Batch PDF Invoice Auto-Renamer & Excel Expense Exporter'
+    }
+  ]
 };
